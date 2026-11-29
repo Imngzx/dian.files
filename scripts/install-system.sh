@@ -7,6 +7,7 @@ install_keyd() {
   echo "Installing keyd config to /etc/keyd/default.conf..."
   sudo mkdir -p /etc/keyd
   sudo install -m 644 "$REPO_ROOT/system/keyd/default.conf" /etc/keyd/default.conf
+  sudo install -m 755 "$REPO_ROOT/system/keyd/touchpad_toggle.sh" /etc/keyd/touchpad_toggle.sh
   sudo systemctl enable --now keyd
   sudo keyd reload
 }
