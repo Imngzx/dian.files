@@ -13,14 +13,19 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 ## Usage
 
 1. Install Dotter (e.g. `paru -S dotter` or `cargo install dotter`).
+
 2. Preview changes first:
+
    ```bash
    dotter deploy --dry-run
    ```
+
 3. Deploy symlinks:
+
    ```bash
    dotter deploy
    ```
+
    *(If existing files or old `JellyDotFiles` symlinks conflict, inspect them first or pass `--force` only after verifying backups.)*
 
 > **Note when migrating from `JellyDotFiles` directory symlinks:**
