@@ -10,3 +10,4 @@
 *.sock.*
 __pycache__/
 .DS_Store
+/.cache/nvim
