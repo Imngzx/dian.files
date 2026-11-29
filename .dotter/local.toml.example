@@ -1,0 +1,5 @@
+# Machine-local Dotter configuration (gitignored).
+# Edit packages to control what gets deployed on this machine.
+packages = [
+    "all",
+]
