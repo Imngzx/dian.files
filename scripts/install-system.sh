@@ -24,14 +24,16 @@ install_fcitx5_pkgs() {
 }
 
 usage() {
-  echo "Usage: $0 [keyd|fcitx5-pkgs|pingfang|all]"
+  echo "Usage: $0 [chaotic-aur|keyd|fcitx5-pkgs|pingfang|all]"
 }
 
 case "${1:-}" in
+  chaotic-aur) "$REPO_ROOT/scripts/setup-chaotic-aur.sh" ;;
   keyd) install_keyd ;;
   fcitx5-pkgs) install_fcitx5_pkgs ;;
   pingfang) "$REPO_ROOT/scripts/install-fonts.sh" pingfang ;;
   all)
+    "$REPO_ROOT/scripts/setup-chaotic-aur.sh"
     install_keyd
     install_fcitx5_pkgs
     "$REPO_ROOT/scripts/install-fonts.sh" pingfang

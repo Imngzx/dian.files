@@ -40,6 +40,7 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 ## Fonts & System Scripts
 
 - `./scripts/install-fonts.sh all` — installs `maple-mono`, `google-sans-flex`, and `pingfang`
+- `./scripts/setup-chaotic-aur.sh` — idempotently enables Chaotic-AUR on Arch (with HTTPS key fallback if HKP is blocked)
 - `./scripts/install-system.sh all` — installs `keyd`, `fcitx5` packages, and `pingfang`
 - `./scripts/install-tmux-plugins.sh` — clones/updates tmux plugins (`tpm`, `tmux-which-key`, `tmux-resurrect`, `tmux-continuum`)
 
