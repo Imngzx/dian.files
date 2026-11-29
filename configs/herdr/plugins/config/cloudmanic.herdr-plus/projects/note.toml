@@ -1,0 +1,10 @@
+name = "zettelkasten"
+description = "Go to zettelkasten (New Workspace)"
+
+[[tabs]]
+name = "nvim"
+command = "cd ~/Projects/code/md/zettelkasten-ng/ && nvim"
+
+[[tabs]]
+name = "omp"
+command = "cd ~/Projects/code/md/zettelkasten-ng/ && omp update && omp"

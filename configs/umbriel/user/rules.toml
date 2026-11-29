@@ -1,0 +1,24 @@
+# force global rules
+[[window_rule]]
+default_scrolling_extent = 0.667
+match.is_alone = true
+
+# custom per apps
+[include]
+files = [
+  # window rules
+  "window_rules/global.toml",
+  # umbriel reads config line by line
+  # so this is my own method of "lazy blur"
+  # "lazy blur" means only enable blur on certain app when you ask it to blur in each's window rule settings
+  "window_rules/terminal.toml",
+  "window_rules/helium.toml",
+  "window_rules/code_editors.toml",
+  "window_rules/settings.toml",
+  "window_rules/chat.toml",
+  "window_rules/music.toml",
+  "window_rules/game.toml",
+
+  # layer rules
+  "layer_rules/noctalia.toml",
+]

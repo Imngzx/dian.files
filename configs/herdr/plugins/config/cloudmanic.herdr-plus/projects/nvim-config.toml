@@ -1,0 +1,10 @@
+name = "nvim-config"
+description = "Go to nvim-config (New Workspace)"
+
+[[tabs]]
+name = "omp"
+command = "cd ~/.config/nvim/ && omp update && omp"
+
+[[tabs]]
+name = "nvim"
+command = "cd ~/.config/nvim/ && nvim"

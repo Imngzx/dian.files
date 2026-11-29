@@ -1,0 +1,16 @@
+[general]
+autostart = [
+  "sh -c 'sleep 2 && fcitx5 -D'",
+  "otd-daemon",
+  "systemctl --user start opentabletdriver",
+  "env XDG_MENU_PREFIX=plasma- kbuildsycoca6",
+  "noctalia",
+  "gnome-keyring-daemon --start --components=secrets,ssh",
+]
+
+mod_key = "Super"
+xwayland = true
+xwayland_native_resolution = true
+nvidia_sync_workaround = true
+show_cheatsheet = false
+focus_on_activate = false

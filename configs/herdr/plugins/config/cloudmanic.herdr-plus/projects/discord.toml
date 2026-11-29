@@ -1,0 +1,6 @@
+name = "Discord"
+description = "Open Discord"
+
+[[tabs]]
+name = "discord"
+command = "concord"

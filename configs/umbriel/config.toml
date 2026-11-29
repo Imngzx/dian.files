@@ -1,0 +1,27 @@
+[include]
+files = [
+  # eye-candies
+  "user/appearance.toml",
+  "user/animation.toml",
+  # "user/effects.toml",
+
+  # system
+  "user/general.toml",
+  "user/env.toml",
+  "toggle/battery_toggle.toml",
+
+  # input
+  "user/input.toml",
+  "user/keybinds.toml",
+
+  # output
+  "machines/monolith.toml",
+
+  # layouts
+  "user/rules.toml",
+  "user/workspaces.toml",
+]
+
+# colors, by noctalia autogen
+[include.optional]
+files = ["noctalia.toml"]

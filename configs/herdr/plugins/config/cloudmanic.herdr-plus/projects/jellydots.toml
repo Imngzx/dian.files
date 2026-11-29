@@ -1,0 +1,10 @@
+name = "Dotfiles"
+description = "Go to dotfiles (New Workspace)"
+
+[[tabs]]
+name = "omp"
+command = "cd ~/JellyDotFiles/ && omp update && omp"
+
+[[tabs]]
+name = "nvim"
+command = "cd ~/JellyDotFiles/ && nvim"

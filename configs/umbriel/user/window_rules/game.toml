@@ -1,0 +1,10 @@
+# game
+[[window_rule]]
+match.app_id = "^(io.github.Faugus.faugus-launcher|steam)$"
+default_workspace = "game"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "Steam"
+default_workspace = "game"
+default_floating = false

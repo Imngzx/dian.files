@@ -1,0 +1,3 @@
+name = "📜 Update NeoVim Nightly"
+description = "Update NeoVim Nightly Version"
+command = "bob update nightly"

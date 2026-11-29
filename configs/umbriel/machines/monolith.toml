@@ -1,0 +1,20 @@
+[output.HDMI-A-1]
+mode = "1920x1080@74.973"
+position = [0, 0]
+scale = 1
+workspaces = "dynamic"
+# enable this for fun hahahah 
+# workspace_axis = "horizontal"
+hdr = "auto"
+focus_at_startup = true
+bit_depth = 10
+#transform
+#enabled
+#vrr
+
+[output.eDP-1]
+mode = "1920x1080@60.056"
+position = [1920, 0]
+scale = 1
+bit_depth = 10
+workspaces = "dynamic"

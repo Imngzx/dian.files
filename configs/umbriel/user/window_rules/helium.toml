@@ -1,0 +1,6 @@
+# web
+[[window_rule]]
+match.app_id = "^helium$"
+focus_on_activate = true
+match.is_alone = true
+default_maximize = true

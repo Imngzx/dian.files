@@ -1,0 +1,3 @@
+[[window_rule]]
+match.app_id = "^(discord|cressida|org.telegram.desktop)$"
+default_workspace = "chat"
