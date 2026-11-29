@@ -1,0 +1,12 @@
+# Dotter machine-local state
+.dotter/local.toml
+.dotter/cache.toml
+.dotter/cache/
+
+# Runtime / editor / backup junk
+*.bak
+*.log
+*.sock
+*.sock.*
+__pycache__/
+.DS_Store
