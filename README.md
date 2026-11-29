@@ -7,7 +7,7 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 - `.dotter/global.toml` — packages, preset groups (`all`, `terminals`, `cli`, `desktop`, `qt`), and symlink targets
 - `.dotter/local.toml` — machine-local package selection (gitignored; copy from `.dotter/local.toml.example`)
 - `configs/` — user-space configs deployed by Dotter
-- `system/` — root-owned system configs (`keyd`, `fcitx5-themes`)
+- `system/` — root-owned system configs (`keyd`)
 - `scripts/` — helpers for system configs and tmux plugins
 
 ## Usage
@@ -34,8 +34,8 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 
 ## Fonts & System Scripts
 
-- `./scripts/install-fonts.sh all` — installs `jetbrains-mono`, `maple-mono`, `google-sans-flex`, and `pingfang`
-- `./scripts/install-system.sh all` — installs `keyd`, `fcitx5` packages, `fcitx5-themes`, and `pingfang`
+- `./scripts/install-fonts.sh all` — installs `maple-mono`, `google-sans-flex`, and `pingfang`
+- `./scripts/install-system.sh all` — installs `keyd`, `fcitx5` packages, and `pingfang`
 - `./scripts/install-tmux-plugins.sh` — clones/updates tmux plugins (`tpm`, `tmux-which-key`, `tmux-resurrect`, `tmux-continuum`)
 
 ## Windows (`noctty`)

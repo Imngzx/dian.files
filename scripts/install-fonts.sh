@@ -3,22 +3,6 @@ set -euo pipefail
 
 FONT_USER_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/fonts"
 
-install_jetbrains_mono() {
-  local target_dir="$FONT_USER_ROOT/jetbrains-mono"
-  local src_url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
-  local tmp_file
-  tmp_file="$(mktemp)"
-  trap 'rm -f "$tmp_file"' RETURN
-
-  echo "Installing JetBrainsMono Nerd Font..."
-  mkdir -p "$FONT_USER_ROOT"
-  rm -rf "$target_dir"
-  mkdir -p "$target_dir"
-  wget -q --show-progress "$src_url" -O "$tmp_file"
-  unzip -q -o "$tmp_file" -d "$target_dir"
-  fc-cache -f "$target_dir"
-}
-
 install_maple_mono() {
   local target_dir="$FONT_USER_ROOT/maple-font"
   local tmp_file download_url
@@ -70,16 +54,14 @@ install_pingfang() {
 }
 
 usage() {
-  echo "Usage: $0 [jetbrains-mono|maple-mono|google-sans-flex|pingfang|all]"
+  echo "Usage: $0 [maple-mono|google-sans-flex|pingfang|all]"
 }
 
 case "${1:-}" in
-  jetbrains-mono) install_jetbrains_mono ;;
   maple-mono) install_maple_mono ;;
   google-sans-flex) install_google_sans_flex ;;
   pingfang) install_pingfang ;;
   all)
-    install_jetbrains_mono
     install_maple_mono
     install_google_sans_flex
     install_pingfang
