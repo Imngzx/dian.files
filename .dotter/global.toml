@@ -15,7 +15,7 @@ depends = ["foot", "ghostty", "kitty", "tmux"]
 depends = ["fastfetch", "lazygit", "mpv", "starship", "yazi"]
 
 [desktop]
-depends = ["dolphin", "fcitx5", "herdr", "herdr-app", "kdeglobals", "noctalia", "umbriel"]
+depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "noctalia", "umbriel"]
 
 [qt]
 depends = ["qt5ct", "qt6ct"]
@@ -30,6 +30,9 @@ depends = ["qt5ct", "qt6ct"]
 
 [fcitx5.files]
 "configs/fcitx5" = "~/.config/fcitx5"
+
+[fcitx5-themes.files]
+"configs/fcitx5-themes" = "~/.local/share/fcitx5/themes"
 
 [foot.files]
 "configs/foot" = "~/.config/foot"
