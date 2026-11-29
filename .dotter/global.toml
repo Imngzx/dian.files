@@ -75,3 +75,13 @@ depends = ["qt5ct", "qt6ct"]
 
 [yazi.files]
 "configs/yazi" = "~/.config/yazi"
+
+# --- Windows packages ---
+
+[windows]
+depends = ["noctty"]
+
+[noctty.files]
+"configs/noctty/config.ghostty" = "~/AppData/Local/noctty/config.ghostty"
+"configs/ghostty/shaders/neovide.glsl" = "~/AppData/Local/noctty/shaders/neovide.glsl"
+"configs/ghostty/themes/noctalia" = "~/AppData/Local/noctty/themes/noctalia"
