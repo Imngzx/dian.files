@@ -1,0 +1,53 @@
+# noctty (Windows-native Ghostty fork) — migrated from items/ghostty
+# Not managed by bootstrap. Deploy from WSL (Windows cannot follow symlinks, so copy with -L):
+#   cp -rL items/noctty/src/. "$(wslpath "$(cmd.exe /c echo %LOCALAPPDATA% 2>/dev/null | tr -d "\r")")/noctty/"
+# themes/ and shaders/ are symlinks to items/ghostty so both terminals share them.
+
+# ==========================================
+# Fonts (Maple Mono Nerd Font)
+# ==========================================
+font-family =
+font-family = "Maple Mono NF CN"
+font-size = 13
+font-style = "Regular"
+font-style-bold = "SemiBold"
+font-style-italic = "SemiBold Italic"
+font-style-bold-italic = "SemiBold Italic"
+
+# ==========================================
+# Cursor & Trails
+# ==========================================
+cursor-color = #ffffff
+cursor-text = #141414
+cursor-style = block
+cursor-style-blink = false
+
+# cursor trail (custom shaders require the OpenGL renderer)
+custom-shader = shaders/neovide.glsl
+custom-shader-animation = always
+
+# ==========================================
+# Window & UI
+# ==========================================
+window-padding-balance = true
+window-theme = auto
+confirm-close-surface = false
+
+theme = noctalia
+
+# ==========================================
+# Windows-specific
+# ==========================================
+default-profile = wsl:archlinux
+renderer = opengl
+clipboard-read = allow
+
+# ==========================================
+# Keybinds
+# ==========================================
+copy-on-select = true
+keybind = page_up=scroll_page_up
+keybind = page_down=scroll_page_down
+keybind = performable:ctrl+c=copy_to_clipboard
+keybind = ctrl+backspace=text:\x17
+keybind = global:unconsumed:ctrl+shift+r=reload_config

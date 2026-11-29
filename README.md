@@ -31,3 +31,14 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 - **Neovim (`nvim`)** — managed in its own repository.
 - **Fish (`fish`)** — omitted for now because live `config.fish` contains AI API keys. Move secrets to an untracked file (e.g. `~/.config/fish/conf.d/secrets.fish`) before adding `fish` to this repo.
 - **Inactive items** — `fuzzel`, `niri`, `xdg-desktop-portal`, and local font items not currently present on this machine.
+
+## Fonts & System Scripts
+
+- `./scripts/install-fonts.sh all` — installs `jetbrains-mono`, `maple-mono`, `google-sans-flex`, and `pingfang`
+- `./scripts/install-system.sh all` — installs `keyd`, `fcitx5` packages, `fcitx5-themes`, and `pingfang`
+- `./scripts/install-tmux-plugins.sh` — clones/updates tmux plugins (`tpm`, `tmux-which-key`, `tmux-resurrect`, `tmux-continuum`)
+
+## Windows (`noctty`)
+
+- **Native Windows Dotter:** set `packages = ["windows"]` in `.dotter/local.toml` (deploys to `~/AppData/Local/noctty`, sharing `shaders/` and `themes/` with `configs/ghostty`).
+- **From WSL:** run `./scripts/deploy-noctty-wsl.sh` (copies dereferenced files into `%LOCALAPPDATA%\noctty`).
