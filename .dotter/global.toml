@@ -1,0 +1,77 @@
+[settings]
+default_target_type = "symbolic"
+
+[helpers]
+
+# --- Preset groups ---
+
+[all]
+depends = ["terminals", "cli", "desktop", "qt"]
+
+[terminals]
+depends = ["foot", "ghostty", "kitty", "tmux"]
+
+[cli]
+depends = ["fastfetch", "lazygit", "mpv", "starship", "yazi"]
+
+[desktop]
+depends = ["dolphin", "fcitx5", "herdr", "herdr-app", "kdeglobals", "noctalia", "umbriel"]
+
+[qt]
+depends = ["qt5ct", "qt6ct"]
+
+# --- Individual packages ---
+
+[dolphin.files]
+"configs/dolphin/dolphinrc" = "~/.config/dolphinrc"
+
+[fastfetch.files]
+"configs/fastfetch/config.jsonc" = "~/.config/fastfetch/config.jsonc"
+
+[fcitx5.files]
+"configs/fcitx5" = "~/.config/fcitx5"
+
+[foot.files]
+"configs/foot" = "~/.config/foot"
+
+[ghostty.files]
+"configs/ghostty" = "~/.config/ghostty"
+
+[herdr.files]
+"configs/herdr" = "~/.config/herdr"
+
+[herdr-app.files]
+"configs/herdr-app" = "~/.config/herdr-app"
+
+[kdeglobals.files]
+"configs/kdeglobals/kdeglobals" = "~/.config/kdeglobals"
+
+[kitty.files]
+"configs/kitty" = "~/.config/kitty"
+
+[lazygit.files]
+"configs/lazygit" = "~/.config/lazygit"
+
+[mpv.files]
+"configs/mpv/mpv.conf" = "~/.config/mpv/mpv.conf"
+
+[noctalia.files]
+"configs/noctalia" = "~/.local/state/noctalia"
+
+[qt5ct.files]
+"configs/qt5ct" = "~/.config/qt5ct"
+
+[qt6ct.files]
+"configs/qt6ct" = "~/.config/qt6ct"
+
+[starship.files]
+"configs/starship/starship.toml" = "~/.config/starship.toml"
+
+[tmux.files]
+"configs/tmux" = "~/.config/tmux"
+
+[umbriel.files]
+"configs/umbriel" = "~/.config/umbriel"
+
+[yazi.files]
+"configs/yazi" = "~/.config/yazi"
