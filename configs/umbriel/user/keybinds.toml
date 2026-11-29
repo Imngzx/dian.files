@@ -1,0 +1,189 @@
+[keybinds]
+# ── System ──────────────────────────────────────────────
+"Ctrl+Mod+R" = "config-reload"
+"Mod+Shift+C" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Shift+Return" = { action = "workspace-set-layout toggle", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+
+# ── Scratchpad (implicit default) ───────────────────────
+"Mod+Space" = { action = "scratchpad-toggle", repeat = false }
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Alt+Space" = "scratchpad-window-show-next"
+"Mod+Alt+Shift+Space" = "scratchpad-window-show-previous"
+
+# ── Window Management ───────────────────────────────────
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = { action = "window-kill", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Alt+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Ctrl+Shift+Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+R" = { action = "window-cycle-primary-extent", repeat = false }
+"Mod+Shift+R" = { action = "window-cycle-primary-extent-back", repeat = false }
+"Mod+D" = { action = "window-cycle-secondary-extent", repeat = false }
+"Mod+Shift+D" = { action = "window-cycle-secondary-extent-back", repeat = false }
+"Mod+C" = "column-center"
+"Mod+Shift+X" = "window-center"
+
+# Window focus (vim-style + last)
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+# Window move (vim-style)
+"Ctrl+Mod+H" = "window-move-left"
+"Ctrl+Mod+J" = "window-move-down"
+"Ctrl+Mod+K" = "window-move-up"
+"Ctrl+Mod+L" = "window-move-right"
+
+# Swap windows (Alt+vim)
+"Alt+Mod+H" = { action = "window-swap-left", repeat = false }
+"Alt+Mod+J" = { action = "window-swap-down", repeat = false }
+"Alt+Mod+K" = { action = "window-swap-up", repeat = false }
+"Alt+Mod+L" = { action = "window-swap-right", repeat = false }
+
+# Consume/expel
+"Mod+BracketLeft" = { action = "window-consume-left", repeat = false }
+"Mod+BracketRight" = { action = "window-consume-right", repeat = false }
+"Mod+Shift+BracketLeft" = { action = "window-consume-from-left", repeat = false }
+"Mod+Shift+BracketRight" = { action = "window-consume-from-right", repeat = false }
+"Mod+Ctrl+BracketLeft" = { action = "window-consume-or-expel-left", repeat = false }
+"Mod+Ctrl+BracketRight" = { action = "window-consume-or-expel-right", repeat = false }
+
+# ── Apps (repeat=false for launchers) ───────────────────
+# "Mod+Return" = { action = "spawn:kitty", repeat = false }
+"Mod+W" = { action = "spawn helium-browser", repeat = false }
+"Mod+T" = { action = "spawn Telegram", repeat = false }
+# "Mod+E" = { action = "spawn dolphin", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+Period" = { action = "spawn systemsettings", repeat = false }
+
+# ── Tabs ────────────────────────────────────────────────
+"Mod+Shift+A" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Shift+B" = { action = "column-toggle-tab-bar", repeat = false }
+"Mod+Shift+N" = "column-move-tab-next"
+"Mod+Shift+P" = "column-move-tab-previous"
+"Ctrl+Mod+Tab" = "column-focus-tab-next"
+"Ctrl+Shift+Mod+Tab" = "column-focus-tab-previous"
+"Mod+Shift+T" = { action = "column-set-display tabbed", repeat = false }
+"Mod+Shift+Y" = { action = "column-set-display normal", repeat = false }
+
+# ── Workspaces ──────────────────────────────────────────
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+0" = "workspace-switch 10"
+
+"Mod+I" = { action = "workspace-previous", repeat = false }
+"Mod+U" = { action = "workspace-next", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# Move window to workspace
+"Ctrl+Mod+I" = "window-move-to-workspace-previous"
+"Ctrl+Mod+U" = "window-move-to-workspace-next"
+"Shift+Ctrl+Mod+1" = "window-move-to-workspace 1"
+"Shift+Ctrl+Mod+2" = "window-move-to-workspace 2"
+"Shift+Ctrl+Mod+3" = "window-move-to-workspace 3"
+"Shift+Ctrl+Mod+4" = "window-move-to-workspace 4"
+"Shift+Ctrl+Mod+5" = "window-move-to-workspace 5"
+"Shift+Ctrl+Mod+6" = "window-move-to-workspace 6"
+"Shift+Ctrl+Mod+7" = "window-move-to-workspace 7"
+"Shift+Ctrl+Mod+8" = "window-move-to-workspace 8"
+"Shift+Ctrl+Mod+9" = "window-move-to-workspace 9"
+"Shift+Ctrl+Mod+0" = "window-move-to-workspace 10"
+
+# Move column to workspace
+"Ctrl+Shift+Mod+I" = "column-move-to-workspace-previous"
+"Ctrl+Shift+Mod+U" = "column-move-to-workspace-next"
+
+# Workspace reorder
+"Mod+Shift+I" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+
+# ── Output ──────────────────────────────────────────────
+"Shift+Mod+H" = "output-focus-left"
+"Shift+Mod+L" = "output-focus-right"
+"Shift+Mod+K" = "output-focus-up"
+"Shift+Mod+J" = "output-focus-down"
+
+"Ctrl+Shift+Mod+H" = "column-move-to-output-left"
+"Ctrl+Shift+Mod+L" = "column-move-to-output-right"
+"Ctrl+Shift+Mod+K" = "column-move-to-output-up"
+"Ctrl+Shift+Mod+J" = "column-move-to-output-down"
+
+# ── Submaps ─────────────────────────────────────────────
+# Panels/Launchers: Mod+P -> submap[panels]
+"Mod+P" = { action = "submap panels", repeat = false }
+"submap[panels],Escape" = "submap reset"
+"submap[panels],Space" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset", repeat = false }
+"submap[panels],C" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset", repeat = false }
+"submap[panels],N" = { action = "spawn noctalia msg panel-toggle control-center notifications", submap = "reset", repeat = false }
+"submap[panels],M" = { action = "spawn noctalia msg panel-toggle control-center media", submap = "reset", repeat = false }
+"submap[panels],V" = { action = "spawn noctalia msg panel-toggle clipboard", submap = "reset", repeat = false }
+"submap[panels],U" = { action = "spawn noctalia msg panel-toggle noctalia/umbriel-companion:panel", submap = "reset", repeat = false }
+"submap[panels],Z" = { action = "spawn noctalia msg panel-toggle launcher /emo", submap = "reset", repeat = false }
+"submap[panels],Shift+Z" = { action = "spawn noctalia msg panel-toggle launcher /kao", submap = "reset", repeat = false }
+
+# Resize mode: Mod+Alt+R -> submap[resize]
+"Mod+Alt+R" = { action = "submap resize", repeat = false }
+"submap[resize],Escape" = "submap reset"
+"submap[resize],H" = "window-modify-width-left -0.05"
+"submap[resize],L" = "window-modify-width-right 0.05"
+"submap[resize],K" = "window-modify-height-down -0.05"
+"submap[resize],J" = "window-modify-height-down 0.05"
+"submap[resize],Y" = "window-modify-primary-extent -0.05"
+"submap[resize],O" = "window-modify-primary-extent 0.05"
+"submap[resize],U" = "window-modify-secondary-extent -0.05"
+"submap[resize],I" = "window-modify-secondary-extent 0.05"
+
+# ── Screenshot ──────────────────────────────────────────
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+# ── Window Switcher ─────────────────────────────────────
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Alt+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+
+# ── Media/Volume (allow_when_locked) ────────────────────
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 2%", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 2%", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+
+# ── Brightness (allow_when_locked) ──────────────────────
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# ── Wheel (with cooldown) ───────────────────────────────
+"Mod+WheelUp" = { action = "window-focus-left", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "window-focus-right", cooldown_ms = 150 }
+"Shift+Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Shift+Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Ctrl+Mod+WheelUp" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
+"Ctrl+Mod+WheelDown" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
+
+# ── Snap (keyboard-driven) ──────────────────────────────
+"Mod+Shift+Left" = { action = "window-set-region left", repeat = false }
+"Mod+Shift+Right" = { action = "window-set-region right", repeat = false }
+"Mod+Shift+Up" = { action = "window-set-region top", repeat = false }
+"Mod+Shift+Down" = { action = "window-set-region bottom", repeat = false }
+"Mod+Shift+Home" = { action = "window-set-region top_left", repeat = false }
+"Mod+Shift+End" = { action = "window-set-region bottom_left", repeat = false }
+"Mod+Shift+Prior" = { action = "window-set-region top_right", repeat = false }
+"Mod+Shift+Next" = { action = "window-set-region bottom_right", repeat = false }
+"Mod+Backspace" = { action = "window-clear-region", repeat = false }

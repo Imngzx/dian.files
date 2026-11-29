@@ -1,0 +1,5 @@
+name = "TryHackMe"
+description = "Open TryHackMe"
+# {{opener}} expands to your OS's default open command (open / xdg-open /
+# Start-Process), so the same action works on macOS, Linux, and Windows.
+command = "{{opener}} https://tryhackme.com/dashboard"

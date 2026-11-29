@@ -1,0 +1,6 @@
+name = "Anime time"
+description = "Open Curd"
+
+[[tabs]]
+name = "hehe"
+command = "curd"

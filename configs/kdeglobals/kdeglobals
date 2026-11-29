@@ -1,0 +1,189 @@
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color=11,15,17
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+Enable=
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=64,72,78
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate=25,28,30
+BackgroundNormal=39,42,45
+DecorationFocus=141,206,247
+DecorationHover=141,206,247
+ForegroundActive=141,206,247
+ForegroundInactive=192,199,206
+ForegroundLink=141,206,247
+ForegroundNegative=255,180,171
+ForegroundNeutral=229,182,245
+ForegroundNormal=225,226,230
+ForegroundPositive=229,182,245
+ForegroundVisited=141,206,247
+
+[Colors:Complementary]
+BackgroundAlternate=25,28,30
+BackgroundNormal=17,20,22
+DecorationFocus=141,206,247
+DecorationHover=141,206,247
+ForegroundActive=141,206,247
+ForegroundInactive=192,199,206
+ForegroundLink=141,206,247
+ForegroundNegative=255,180,171
+ForegroundNeutral=229,182,245
+ForegroundNormal=0,55,79
+ForegroundPositive=229,182,245
+ForegroundVisited=141,206,247
+
+[Colors:Header]
+BackgroundAlternate=17,20,22
+BackgroundNormal=29,32,34
+DecorationFocus=141,206,247
+DecorationHover=141,206,247
+ForegroundActive=141,206,247
+ForegroundInactive=192,199,206
+ForegroundLink=141,206,247
+ForegroundNegative=255,180,171
+ForegroundNeutral=229,182,245
+ForegroundNormal=225,226,230
+ForegroundPositive=229,182,245
+ForegroundVisited=141,206,247
+
+[Colors:Header][Inactive]
+BackgroundAlternate=29,32,34
+BackgroundNormal=17,20,22
+DecorationFocus=141,206,247
+DecorationHover=141,206,247
+ForegroundActive=141,206,247
+ForegroundInactive=192,199,206
+ForegroundLink=141,206,247
+ForegroundNegative=255,180,171
+ForegroundNeutral=229,182,245
+ForegroundNormal=225,226,230
+ForegroundPositive=229,182,245
+ForegroundVisited=141,206,247
+
+[Colors:Selection]
+BackgroundAlternate=25,28,30
+BackgroundNormal=141,206,247
+DecorationFocus=141,206,247
+DecorationHover=141,206,247
+ForegroundActive=0,52,75
+ForegroundInactive=192,199,206
+ForegroundLink=141,206,247
+ForegroundNegative=255,180,171
+ForegroundNeutral=229,182,245
+ForegroundNormal=0,52,75
+ForegroundPositive=229,182,245
+ForegroundVisited=141,206,247
+
+[Colors:Tooltip]
+BackgroundAlternate=17,20,22
+BackgroundNormal=29,32,34
+DecorationFocus=141,206,247
+DecorationHover=141,206,247
+ForegroundActive=141,206,247
+ForegroundInactive=192,199,206
+ForegroundLink=141,206,247
+ForegroundNegative=255,180,171
+ForegroundNeutral=229,182,245
+ForegroundNormal=225,226,230
+ForegroundPositive=229,182,245
+ForegroundVisited=141,206,247
+
+[Colors:View]
+BackgroundAlternate=29,32,34
+BackgroundNormal=17,20,22
+DecorationFocus=141,206,247
+DecorationHover=141,206,247
+ForegroundActive=141,206,247
+ForegroundInactive=192,199,206
+ForegroundLink=141,206,247
+ForegroundNegative=255,180,171
+ForegroundNeutral=229,182,245
+ForegroundNormal=225,226,230
+ForegroundPositive=229,182,245
+ForegroundVisited=141,206,247
+
+[Colors:Window]
+BackgroundAlternate=97,163,202
+BackgroundNormal=29,32,34
+DecorationFocus=141,206,247
+DecorationHover=141,206,247
+ForegroundActive=141,206,247
+ForegroundInactive=192,199,206
+ForegroundLink=141,206,247
+ForegroundNegative=255,180,171
+ForegroundNeutral=229,182,245
+ForegroundNormal=225,226,230
+ForegroundPositive=229,182,245
+ForegroundVisited=141,206,247
+
+[General]
+ColorScheme=noctalia
+ColorSchemeHash=5cf2a54e852a0c63efcf717685a6c4f9d46a2dd0
+LastUsedCustomAccentColor=184,117,220
+Name=noctalia
+TerminalApplication=/usr/bin/ghostty --gtk-single-instance=true
+TerminalService=com.mitchellh.ghostty.desktop
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=none
+fixed=JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+font=PingFang HK,11,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0
+menuFont=PingFang SC,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,Semibold,0,0
+smallestReadableFont=PingFang HK,9,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0
+toolBarFont=PingFang HK,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0
+
+[Icons]
+Theme=breeze-dark
+
+[KDE]
+contrast=4
+frameContrast=0.2
+widgetStyle=qt6ct-style
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=true
+Decoration position=2
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=false
+Sort by=Name
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=168
+View Style=Simple
+
+[KShortcutsDialog Settings]
+Dialog Size=600,480
+
+[Sounds]
+Theme=freedesktop
+
+[WM]
+activeBackground=97,163,202
+activeBlend=0,55,79
+activeFont=PingFang HK Semibold,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0
+activeForeground=0,55,79
+inactiveBackground=17,20,22
+inactiveBlend=192,199,206
+inactiveForeground=192,199,206

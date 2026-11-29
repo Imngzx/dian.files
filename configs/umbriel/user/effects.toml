@@ -1,0 +1,14 @@
+# [include]
+# files = [
+#   '/usr/share/umbriel/effects/border/pulse/effect.toml',
+#   '/usr/share/umbriel/effects/animation/squash/effect.toml',
+#   '/usr/share/umbriel/effects/window/scanlines/effect.toml',
+#   '/usr/share/umbriel/effects/cursor/trail/effect.toml',
+# ]
+
+# [effects]
+# border = "pulse"
+# cursor = "trail"
+# window = "scanlines"
+
+# Bro have no idea yet which effects to apply

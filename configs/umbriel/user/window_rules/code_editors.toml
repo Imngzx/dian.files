@@ -1,0 +1,7 @@
+[[window_rule]]
+match.app_id = "^(Emacs|com.microsoft.VSCodeInsiders|herdr-app|code|neovide|dev\\.zed\\.Zed)$"
+opacity = 0.85
+blur_optimized = true
+blur_popups = true
+blur_ignore_alpha = 0.5
+blur = true

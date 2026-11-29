@@ -1,0 +1,14 @@
+name = "umbriellia"
+description = "Go to umbriellia (New Workspace)"
+
+[[tabs]]
+name = "noctalia"
+command = "z noctalia && git pull"
+
+[[tabs]]
+name = "umbriel"
+command = "z umbriel && git pull"
+
+[[tabs]]
+name = "umbriel-xdg"
+command = "z xdg && git pull"

@@ -1,0 +1,28 @@
+[[mgr.prepend_keymap]]
+on = "M"
+run = "plugin mount"
+
+# Archive
+# Press c then a to compress selected files.
+[[mgr.prepend_keymap]]
+on = ["c", "a"]
+run = "plugin compress"
+desc = "Compress selected files"
+
+# Press c then x to extract selected archives.
+[[mgr.prepend_keymap]]
+on = ["c", "x"]
+run = "plugin lin-decompress"
+desc = "Extract selected archives"
+
+[manager]
+prepend_keymap = [
+  # 按 m 然后按 s，显示文件大小 (Size)
+  { on = ["m", "s"], run = "linemode size", desc = "Show size" },
+  # 按 m 然后按 t，显示修改时间 (Time)
+  { on = ["m", "t"], run = "linemode mtime", desc = "Show modified time" },
+  # 按 m 然后按 p，显示权限 (Permissions)
+  { on = ["m", "p"], run = "linemode permissions", desc = "Show permissions" },
+  # 按 m 然后按 n，啥也不显示，恢复最简模式 (None)
+  { on = ["m", "n"], run = "linemode none", desc = "Hide linemode" },
+]

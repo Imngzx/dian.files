@@ -1,0 +1,19 @@
+name = "Open Repo on GitHub"
+description = "Pick one of my repos and open it"
+type = "select"
+command = "{{opener}} https://github.com/Imngzx/{{.Value}}"
+
+[[options]]
+label = "resonance.nvim"
+value = "resonance.nvim"
+description = "Imngzx/resonance.nvim"
+
+[[options]]
+label = "jisho.nvim"
+value = "jisho.nvim"
+description = "Imngzx/jisho.nvim"
+
+[[options]]
+label = "Stellar:Vim"
+value = "stellar-vim"
+description = "Imngzx/stellar-vim"

@@ -1,0 +1,9 @@
+name = "Open Repo on Codeberg"
+description = "Pick one of my repos and open it"
+type = "select"
+command = "{{opener}} https://codeberg.org/JellyCat/{{.Value}}"
+
+[[options]]
+label = "Dotfiles"
+value = "JellyDotFiles"
+description = "JellyCat/JellyDotFiles"

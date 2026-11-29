@@ -1,0 +1,60 @@
+# ==========================================
+# Fonts (Maple Mono Nerd Font)
+# ==========================================
+font-family = "Maple Mono NF CN"
+font-size = 13
+font-style = "Regular"
+font-style-bold = "SemiBold"
+font-style-italic = "SemiBold Italic"
+font-style-bold-italic = "SemiBold Italic"
+
+# ==========================================
+# Cursor & Trails
+# ==========================================
+cursor-color = #ffffff
+cursor-text = #141414
+cursor-style = block
+cursor-style-blink = false
+
+# cursor trail
+custom-shader = shaders/neovide.glsl
+custom-shader-animation = always
+
+# ==========================================
+# Window & UI
+# ==========================================
+window-padding-balance = true
+window-decoration = false
+confirm-close-surface = false
+gtk-tabs-location = bottom
+gtk-single-instance = true
+
+# blur
+# background-opacity = 0.85
+# background-blur = true
+
+# theme = dankcolors
+
+theme = noctalia
+# theme = dimidium
+
+# ==========================================
+# Keybinds 
+# ==========================================
+copy-on-select = true
+keybind = page_up=scroll_page_up
+keybind = page_down=scroll_page_down
+keybind = performable:ctrl+c=copy_to_clipboard
+# Ghostty sends ^H for ctrl+backspace outside the kitty keyboard protocol, which
+# tmux cannot tell apart from ctrl+h. Send the explicit CSI u form instead.
+keybind = ctrl+backspace=csi:127;5u
+# keybind = performable:ctrl+v=paste_from_clipboard
+keybind = global:unconsumed:ctrl+shift+r=reload_config
+# keybind = global:unconsumed:ctrl+shift+[=new_split:right
+# keybind = global:unconsumed:ctrl+shift+s=new_split:down
+
+# ==========================================
+# System 
+# ==========================================
+quit-after-last-window-closed = false
+
