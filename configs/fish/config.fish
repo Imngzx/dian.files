@@ -21,7 +21,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
         # enable_transience
     end
     # GNOME Keyring SSH agent
-    if test -z "$SSH_AUTH_SOCK"
+    if test -z "$SSH_AUTH_SOCK"; and test -S "$XDG_RUNTIME_DIR/keyring/ssh"
         set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/keyring/ssh"
     end
 
@@ -62,14 +62,16 @@ if status is-interactive # Commands to run in interactive sessions can go here
     fish_add_path "$HOME/Downloads/apps/appimages/"
     fish_add_path "$HOME/go/bin"
     fish_add_path "$HOME/.bun/bin"
-    fish_add_path "/home/linuxbrew/.linuxbrew/bin/brew"
+    fish_add_path "/home/linuxbrew/.linuxbrew/bin"
 
     zoxide init fish | source
 end
 
 if status is-login
     # Homebrew environment
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)"
+    if test -x /home/linuxbrew/.linuxbrew/bin/brew
+        eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)"
+    end
 
     # ZVM (Zig Version Manager)
     set -gx ZVM_INSTALL "$HOME/.zvm/self"
