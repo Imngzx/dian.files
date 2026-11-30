@@ -25,6 +25,11 @@ if status is-interactive # Commands to run in interactive sessions can go here
         set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/keyring/ssh"
     end
 
+    # GPG pinentry TTY (needed for curses/tty pinentry on WSL / SSH)
+    if tty -s
+        set -gx GPG_TTY (tty)
+    end
+
     # Aliases
     # must install eza here
     alias clear "printf '\033[2J\033[3J\033[1;1H'"
