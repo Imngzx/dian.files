@@ -61,3 +61,13 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
   - `ahk` deploys `keyd-windows.ahk` as a regular file (`type = "template"`) to `~/Documents/KeydWindows/keyd-windows.ahk`
   - `noctty` deploys to `~/AppData/Local/noctty` (sharing `shaders/` and `themes/` with `configs/ghostty`)
 - **From WSL:** run `./scripts/deploy-noctty-wsl.sh` (copies dereferenced files into `%LOCALAPPDATA%\noctty`).
+
+## Dual Remote (GitHub + Codeberg)
+
+To configure a fresh clone to push to both GitHub and Codeberg and fetch from both (`git fetch --all`):
+
+```bash
+git remote set-url --add --push origin https://github.com/Imngzx/dian.files.git
+git remote set-url --add --push origin https://codeberg.org/JellyCat/dian.files.git
+git remote add codeberg https://codeberg.org/JellyCat/dian.files.git
+```
