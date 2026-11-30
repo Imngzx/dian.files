@@ -71,3 +71,10 @@ git remote set-url --add --push origin https://github.com/Imngzx/dian.files.git
 git remote set-url --add --push origin https://codeberg.org/JellyCat/dian.files.git
 git remote add codeberg https://codeberg.org/JellyCat/dian.files.git
 ```
+
+Because `~/.gitconfig` auto-switches to Codeberg identity when a `codeberg.org` remote is present, pin GitHub locally if you prefer green **Verified** commits on GitHub (see [`configs/git/gpg.md`](configs/git/gpg.md) to toggle):
+
+```bash
+git config --local user.name "Imngzx"
+git config --local user.email "117638365+Imngzx@users.noreply.github.com"
+```
