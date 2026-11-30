@@ -25,3 +25,6 @@ files = [
 # colors, by noctalia autogen
 [include.optional]
 files = ["noctalia.toml"]
+
+# Browser Save/FileChooser portal uses Luciole via /usr/share/xdg-desktop-portal/umbriel-portals.conf
+# (xdg-desktop-portal-umbriel-git + luciole-git); reference mimeapps.list in dotfiles/configs/mimeapps/ (not symlinked)
