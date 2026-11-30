@@ -34,7 +34,6 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 ## Intentionally excluded
 
 - **Neovim (`nvim`)** — managed in its own repository.
-- **Fish (`fish`)** — omitted for now because live `config.fish` contains AI API keys. Move secrets to an untracked file (e.g. `~/.config/fish/conf.d/secrets.fish`) before adding `fish` to this repo.
 - **Inactive items** — `fuzzel`, `niri`, `xdg-desktop-portal`, and local font items not currently present on this machine.
 
 ## Fonts & System Scripts
