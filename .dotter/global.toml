@@ -15,7 +15,7 @@ depends = ["foot", "ghostty", "kitty", "tmux"]
 depends = ["agy-hooks", "fastfetch", "fish", "git", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
 
 [desktop]
-depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
+depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "luciole", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
 
 [qt]
 depends = ["qt5ct", "qt6ct"]
@@ -62,6 +62,9 @@ depends = ["qt5ct", "qt6ct"]
 [lazygit.files]
 "configs/lazygit" = "~/.config/lazygit"
 
+[luciole.files]
+"configs/luciole/settings.toml" = "~/.config/luciole/settings.toml"
+
 [mangohud.files]
 "configs/mangohud/MangoHud.conf" = "~/.config/MangoHud/MangoHud.conf"
 
@@ -90,6 +93,8 @@ depends = ["qt5ct", "qt6ct"]
 [tmux.files]
 "configs/tmux" = "~/.config/tmux"
 
+# Browser FileChooser uses Luciole via /usr/share/xdg-desktop-portal/umbriel-portals.conf
+# (xdg-desktop-portal-umbriel-git + luciole-git); reference mimeapps.list in configs/mimeapps/ (not symlinked)
 [umbriel.files]
 "configs/umbriel" = "~/.config/umbriel"
 
