@@ -47,7 +47,7 @@ dotter undeploy --dry-run  # preview removing managed symlinks
 ## 4. Special cases
 
 - **Neovim (`nvim`):** Managed in its own repository. Do not add it here.
-- **Fish (`fish`):** Only add once API keys are split out of `config.fish` into an untracked file (e.g. `~/.config/fish/conf.d/secrets.fish` with `chmod 600`).
+- **Fish (`fish`):** Keep secrets (API keys, tokens) out of `configs/fish/config.fish`; store them in an untracked file such as `~/.config/fish/conf.d/secrets.fish` (`chmod 600`).
 - **Windows (`noctty`):** Configured under `[windows]` / `[noctty]` in `.dotter/global.toml` (shares `shaders/` and `themes/` with `configs/ghostty`), with a WSL copy helper in `scripts/deploy-noctty-wsl.sh`.
 - **Root-owned / external resources:** Use `scripts/install-system.sh`, `scripts/install-fonts.sh`, and `scripts/install-tmux-plugins.sh`. Copy upstream URLs verbatim; never guess or normalize them.
 
@@ -58,6 +58,7 @@ Run the narrowest check for what changed, plus `dotter deploy --dry-run`:
 ```bash
 dotter deploy --dry-run
 bash -n scripts/*.sh
+fish -n configs/fish/config.fish
 kitty --debug-config
 ghostty --check-config
 foot --check-config
