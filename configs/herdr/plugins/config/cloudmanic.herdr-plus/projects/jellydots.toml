@@ -3,8 +3,8 @@ description = "Go to dotfiles (New Workspace)"
 
 [[tabs]]
 name = "omp"
-command = "cd ~/dotfiles/ && omp update && omp"
+command = "cd ~/dian.files/ && omp update && omp"
 
 [[tabs]]
 name = "nvim"
-command = "cd ~/dotfiles/ && nvim"
+command = "cd ~/dian.files/ && nvim"

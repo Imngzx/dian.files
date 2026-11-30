@@ -3,8 +3,8 @@ description = "Go to zettelkasten (New Workspace)"
 
 [[tabs]]
 name = "nvim"
-command = "cd ~/Projects/code/md/zettelkasten-ng/ && nvim"
+command = "z zettelkasten-ng && nvim"
 
 [[tabs]]
 name = "omp"
-command = "cd ~/Projects/code/md/zettelkasten-ng/ && omp update && omp"
+command = "z zettelkasten-ng && omp update && omp"

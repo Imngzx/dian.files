@@ -17,3 +17,8 @@ description = "Imngzx/jisho.nvim"
 label = "Stellar:Vim"
 value = "stellar-vim"
 description = "Imngzx/stellar-vim"
+
+[[options]]
+label = "dian.files"
+value = "dian.files"
+description = "Imngzx/dian.files"
