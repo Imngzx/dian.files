@@ -1,5 +1,10 @@
 # Machine-local Dotter configuration (gitignored).
 # Edit packages to control what gets deployed on this machine.
+#
+# Presets:
+#   Linux (default):  packages = ["all"]          # terminals, cli, desktop, qt (includes agy-hooks, omp-hooks)
+#   Opt-in hooks:     packages = ["all", "claude-hooks", "codex-hooks"]
+#   Windows:          packages = ["windows"]      # ahk, noctty
 packages = [
     "all",
 ]
