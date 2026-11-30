@@ -12,7 +12,7 @@ depends = ["terminals", "cli", "desktop", "qt"]
 depends = ["foot", "ghostty", "kitty", "tmux"]
 
 [cli]
-depends = ["agy-hooks", "fastfetch", "fish", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
+depends = ["agy-hooks", "fastfetch", "fish", "git", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
 
 [desktop]
 depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
@@ -42,6 +42,10 @@ depends = ["qt5ct", "qt6ct"]
 
 [ghostty.files]
 "configs/ghostty" = "~/.config/ghostty"
+
+[git.files]
+"configs/git/gitconfig" = "~/.gitconfig"
+"configs/git/gitconfig-codeberg" = "~/.gitconfig-codeberg"
 
 [herdr.files]
 "configs/herdr" = "~/.config/herdr"
