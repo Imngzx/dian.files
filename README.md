@@ -14,7 +14,10 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 
 ## Usage
 
-1. Install Dotter (e.g. `paru -S dotter` or `cargo install dotter`).
+1. Install Dotter:
+
+   - **Linux / WSL / macOS (Apple Silicon):** `./scripts/install-dotter.sh` (downloads the official prebuilt binary to `~/.local/bin/dotter`, no Rust needed)
+   - **Package managers:** `paru -S dotter-rs-bin` (Arch), `brew install dotter` (macOS/Linuxbrew), `scoop install dotter` or `winget install -e --id SuperCuber.Dotter` (Windows), or `cargo install dotter`
 
 2. Create `.dotter/local.toml` from the example and choose what to deploy:
 
@@ -50,6 +53,7 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 
 ## Fonts & System Scripts
 
+- `./scripts/install-dotter.sh` — downloads the official prebuilt `dotter` binary into `~/.local/bin/dotter` (Linux x64/arm64, WSL, macOS arm64)
 - `./scripts/install-fonts.sh all` — installs `maple-mono`, `google-sans-flex`, and `pingfang`
 - `./scripts/setup-chaotic-aur.sh` — idempotently enables Chaotic-AUR on Arch (with HTTPS key fallback if HKP is blocked)
 - `./scripts/install-system.sh all` — installs `keyd`, `fcitx5` packages, and `pingfang`
