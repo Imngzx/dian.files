@@ -1,4 +1,4 @@
-# tmux-which-key menu for the JellyDotFiles tmux workflow.
+# tmux-which-key menu for the dotfiles tmux workflow.
 command_alias_start_index: 240
 keybindings:
   prefix_table: Space
