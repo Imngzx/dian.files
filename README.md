@@ -2,6 +2,8 @@
 
 Declarative symlink-based dotfiles managed with [Dotter](https://github.com/SuperCuber/dotter).
 
+![](img/README/2026-11-30-09-02-37.png)
+
 ## Layout
 
 - `.dotter/global.toml` — packages, preset groups (`all`, `terminals`, `cli`, `desktop`, `qt`), and symlink targets
