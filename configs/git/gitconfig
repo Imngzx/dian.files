@@ -14,7 +14,7 @@
 	helper = !/usr/bin/gh auth git-credential
 [credential "https://codeberg.org"]
 	helper = 
-	helper = /usr/lib/git-core/git-credential-libsecret
+	helper = "!f() { if [ -n \"$WSL_DISTRO_NAME\" ]; then git credential-store \"$@\"; else /usr/lib/git-core/git-credential-libsecret \"$@\"; fi; }; f"
 [includeIf "hasconfig:remote.*.url:https://codeberg.org/**"]
 	path = ~/.gitconfig-codeberg
 [includeIf "hasconfig:remote.*.url:git@codeberg.org:*/**"]
