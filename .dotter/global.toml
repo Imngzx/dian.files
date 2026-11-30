@@ -12,7 +12,7 @@ depends = ["terminals", "cli", "desktop", "qt"]
 depends = ["foot", "ghostty", "kitty", "tmux"]
 
 [cli]
-depends = ["fastfetch", "fish", "lazygit", "mpv", "starship", "yazi"]
+depends = ["agy-hooks", "fastfetch", "fish", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
 
 [desktop]
 depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
@@ -91,6 +91,23 @@ depends = ["qt5ct", "qt6ct"]
 
 [yazi.files]
 "configs/yazi" = "~/.config/yazi"
+
+# --- Agent hooks ---
+
+[agent-hooks]
+depends = ["agy-hooks", "claude-hooks", "codex-hooks", "omp-hooks"]
+
+[agy-hooks.files]
+"configs/agent-hooks/agy/hooks.json" = "~/.gemini/config/hooks.json"
+
+[claude-hooks.files]
+"configs/agent-hooks/claude/settings.json" = "~/.claude/settings.json"
+
+[codex-hooks.files]
+"configs/agent-hooks/codex/config.toml" = "~/.codex/config.toml"
+
+[omp-hooks.files]
+"configs/agent-hooks/omp/tmux-agent-status.ts" = "~/.omp/agent/extensions/tmux-agent-status.ts"
 
 # --- Windows packages ---
 

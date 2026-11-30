@@ -1,0 +1,1 @@
+notify = ["bash", "-lc", "~/.config/tmux/sh/tmux-agent-done.sh"]
