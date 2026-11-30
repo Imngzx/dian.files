@@ -77,7 +77,8 @@ depends = ["qt5ct", "qt6ct"]
 "configs/qt6ct" = "~/.config/qt6ct"
 
 [sonora.files]
-"configs/sonora" = "~/.config/sonora"
+"configs/sonora/settings.json" = "~/.config/sonora/settings.json"
+"configs/sonora/themes/noctalia.json" = { target = "~/.config/sonora/themes/noctalia.json", type = "template" }
 
 [starship.files]
 "configs/starship/starship.toml" = "~/.config/starship.toml"
