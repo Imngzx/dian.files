@@ -5,5 +5,5 @@ command = "{{opener}} https://codeberg.org/JellyCat/{{.Value}}"
 
 [[options]]
 label = "Dotfiles"
-value = "JellyDotFiles"
-description = "JellyCat/JellyDotFiles"
+value = "dian.files"
+description = "JellyCat/dian.files"
