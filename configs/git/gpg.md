@@ -66,3 +66,30 @@ If you prefer isolated per-device keys:
    echo "<TOKEN>" | gpg -a --default-key 44932EDB91F5447B --detach-sig | wl-copy
    ```
 5. Paste the armored signature into **Armored GPG signature** and click **Add key**.
+
+---
+
+## Toggling Verified Identity on Dual-Remote Repos (GitHub vs. Codeberg)
+
+Because `~/.gitconfig` has an `includeIf` rule matching any `codeberg.org` remote URL, adding a `codeberg` remote switches that repo's author to `JellyCat <jellycat@noreply.codeberg.org>` (green **Verified** on Codeberg, unverified on GitHub).
+
+Since neither forge can verify the other's `noreply` address, toggle which forge gets the green **Verified** badge per repo:
+
+- **Green on GitHub** (override locally in `.git/config`):
+  ```bash
+  git config --local user.name "Imngzx"
+  git config --local user.email "117638365+Imngzx@users.noreply.github.com"
+  ```
+
+- **Green on Codeberg** (remove local override so `includeIf` applies):
+  ```bash
+  git config --local --unset user.name
+  git config --local --unset user.email
+  ```
+
+- **Verify active identity:**
+  ```bash
+  git config --show-origin --get-regexp '^user\.'
+  ```
+
+*(To get green **Verified** on both forges simultaneously, use a single real/alias email verified on both GitHub and Codeberg and added as a UID on the GPG key.)*
