@@ -6,7 +6,7 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 
 ## Layout
 
-- `.dotter/global.toml` — packages, preset groups (`all`, `terminals`, `cli`, `desktop`, `qt`), and symlink targets
+- `.dotter/global.toml` — packages, preset groups (`all`, `terminals`, `cli`, `desktop`, `qt`, `agent-hooks`, `windows`), and symlink targets
 - `.dotter/local.toml` — machine-local package selection (gitignored; copy from `.dotter/local.toml.example`)
 - `configs/` — user-space configs deployed by Dotter
 - `system/` — root-owned system configs (`keyd`)
@@ -16,13 +16,23 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 
 1. Install Dotter (e.g. `paru -S dotter` or `cargo install dotter`).
 
-2. Preview changes first:
+2. Create `.dotter/local.toml` from the example and choose what to deploy:
+
+   ```bash
+   cp .dotter/local.toml.example .dotter/local.toml
+   ```
+
+   - **Linux:** `packages = ["all"]` (deploys `terminals`, `cli`, `desktop`, `qt`, including `agy-hooks` and `omp-hooks`; add `claude-hooks` / `codex-hooks` if needed)
+   - **Windows:** `packages = ["windows"]` (Windows-specific only: `ahk` and `noctty`)
+   - **Subset:** list any individual packages or groups (e.g. `packages = ["terminals", "cli"]`)
+
+3. Preview changes first:
 
    ```bash
    dotter deploy --dry-run
    ```
 
-3. Deploy symlinks:
+4. Deploy symlinks:
 
    ```bash
    dotter deploy
@@ -35,7 +45,7 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 
 ## Intentionally excluded
 
-- **Neovim (`nvim`)** — managed in its own repository.
+- **Neovim (`nvim`)** — managed in its own [repository](https://github.com/Imngzx/stellar-vim).
 - **Inactive items** — `fuzzel`, `niri`, `xdg-desktop-portal`, and local font items not currently present on this machine.
 
 ## Fonts & System Scripts
