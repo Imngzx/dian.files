@@ -37,7 +37,7 @@ dotter undeploy --dry-run  # preview removing managed symlinks
 2. **Exclude runtime state & caches.** Never commit logs (`*.log`), sockets (`*.sock*`), caches (e.g. `fcitx5/conf/cached_layouts`), clipboard history (`noctalia`), or auto-downloaded plugin binaries (`herdr`, `herdr-app`). Dotter creates real target directories and symlinks only tracked files inside them.
 3. **Add the config:**
    - Copy the clean config file(s) into `configs/<app>/`.
-   - Add a `[<app>.files]` entry in `.dotter/global.toml` and attach `<app>` to the appropriate preset group (`terminals`, `cli`, `desktop`, `qt`, or `windows`).
+   - Add a `[<app>.files]` entry in `.dotter/global.toml` and attach `<app>` to the appropriate preset group (`terminals`, `cli`, `desktop`, `qt`, `agent-hooks`, or `windows`).
 4. **Cut over safely:**
    - If the live target is an existing non-symlink file, back it up or verify `diff` is empty before removing the file and running `dotter deploy`.
    - If the live target is an old directory symlink, replace it with a real directory (preserving any untracked runtime files) before running `dotter deploy`.
@@ -47,6 +47,8 @@ dotter undeploy --dry-run  # preview removing managed symlinks
 ## 4. Special cases
 
 - **Neovim (`nvim`):** Managed in its own repository. Do not add it here.
+- **Noctalia-generated files:** Keep auto-generated theme/color files (e.g. `~/.config/luciole/colors.toml`) untracked so Noctalia can rewrite them without dirtying Git.
+- **Reference-only configs:** `configs/mimeapps/mimeapps.list` is tracked for reference only; do not symlink it via Dotter.
 - **Fish (`fish`):** Keep secrets (API keys, tokens) out of `configs/fish/config.fish`; store them in an untracked file such as `~/.config/fish/conf.d/secrets.fish` (`chmod 600`).
 - **Windows (`noctty`):** Configured under `[windows]` / `[noctty]` in `.dotter/global.toml` (shares `shaders/` and `themes/` with `configs/ghostty`), with a WSL copy helper in `scripts/deploy-noctty-wsl.sh`.
 - **Root-owned / external resources:** Use `scripts/install-system.sh`, `scripts/install-fonts.sh`, and `scripts/install-tmux-plugins.sh`. Copy upstream URLs verbatim; never guess or normalize them.
