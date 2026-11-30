@@ -41,7 +41,7 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
    *(If existing files or old `JellyDotFiles` symlinks conflict, inspect them first or pass `--force` only after verifying backups.)*
 
 > **Note when migrating from `JellyDotFiles` directory symlinks:**
-> Dotter creates real directories and symlinks individual files inside them (preventing runtime logs/caches from polluting git). Before running `dotter deploy` on `herdr`, `herdr-app`, or `noctalia`, replace the old directory symlink with a real directory (preserving any runtime state/plugins you want to keep from `/home/alice/JellyDotFiles/items/<name>/src`).
+> Dotter creates real directories and symlinks individual files inside them (preventing runtime logs/caches from polluting git). Before running `dotter deploy` on `herdr`, `herdr-app`, or `noctalia`, replace the old directory symlink with a real directory (preserving any runtime state/plugins you want to keep from `~/JellyDotFiles/items/<name>/src`).
 
 ## Intentionally excluded
 
