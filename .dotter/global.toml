@@ -15,7 +15,7 @@ depends = ["foot", "ghostty", "kitty", "tmux"]
 depends = ["fastfetch", "fish", "lazygit", "mpv", "starship", "yazi"]
 
 [desktop]
-depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "noctalia", "umbriel"]
+depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
 
 [qt]
 depends = ["qt5ct", "qt6ct"]
@@ -58,17 +58,26 @@ depends = ["qt5ct", "qt6ct"]
 [lazygit.files]
 "configs/lazygit" = "~/.config/lazygit"
 
+[mangohud.files]
+"configs/mangohud/MangoHud.conf" = "~/.config/MangoHud/MangoHud.conf"
+
 [mpv.files]
 "configs/mpv/mpv.conf" = "~/.config/mpv/mpv.conf"
 
 [noctalia.files]
 "configs/noctalia" = "~/.local/state/noctalia"
 
+[opentabletdriver.files]
+"configs/opentabletdriver/settings.json" = "~/.config/OpenTabletDriver/settings.json"
+
 [qt5ct.files]
 "configs/qt5ct" = "~/.config/qt5ct"
 
 [qt6ct.files]
 "configs/qt6ct" = "~/.config/qt6ct"
+
+[sonora.files]
+"configs/sonora" = "~/.config/sonora"
 
 [starship.files]
 "configs/starship/starship.toml" = "~/.config/starship.toml"
