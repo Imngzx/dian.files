@@ -13,4 +13,4 @@ value = "~/.config/herdr/config.toml"
 
 [[options]]
 label = "home config"
-value = "~/JellyDotFiles/"
+value = "~/dotfiles/"
