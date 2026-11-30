@@ -43,7 +43,9 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 - `./scripts/install-system.sh all` — installs `keyd`, `fcitx5` packages, and `pingfang`
 - `./scripts/install-tmux-plugins.sh` — clones/updates tmux plugins (`tpm`, `tmux-which-key`, `tmux-resurrect`, `tmux-continuum`)
 
-## Windows (`noctty`)
+## Windows (`ahk`, `noctty`)
 
-- **Native Windows Dotter:** set `packages = ["windows"]` in `.dotter/local.toml` (deploys to `~/AppData/Local/noctty`, sharing `shaders/` and `themes/` with `configs/ghostty`).
+- **Native Windows Dotter:** set `packages = ["windows"]` in `.dotter/local.toml`:
+  - `ahk` deploys `keyd-windows.ahk` as a regular file (`type = "template"`) to `~/Documents/KeydWindows/keyd-windows.ahk`
+  - `noctty` deploys to `~/AppData/Local/noctty` (sharing `shaders/` and `themes/` with `configs/ghostty`)
 - **From WSL:** run `./scripts/deploy-noctty-wsl.sh` (copies dereferenced files into `%LOCALAPPDATA%\noctty`).
