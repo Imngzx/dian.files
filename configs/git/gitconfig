@@ -1,0 +1,23 @@
+[user]
+	name = Imngzx
+	email = 117638365+Imngzx@users.noreply.github.com
+	signingkey = CE8B89DB892A78F7D406E5BD44932EDB91F5447B
+[commit]
+	gpgsign = true
+[core]
+	editor = nvim
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://codeberg.org"]
+	helper = 
+	helper = /usr/lib/git-core/git-credential-libsecret
+[includeIf "hasconfig:remote.*.url:https://codeberg.org/**"]
+	path = ~/.gitconfig-codeberg
+[includeIf "hasconfig:remote.*.url:git@codeberg.org:*/**"]
+	path = ~/.gitconfig-codeberg
+[includeIf "hasconfig:remote.*.url:ssh://git@codeberg.org/**"]
+	path = ~/.gitconfig-codeberg
