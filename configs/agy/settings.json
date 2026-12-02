@@ -1,0 +1,25 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "editor": "nvim",
+  "model": "Gemini 4 Neon (Medium)",
+  "permissions": {
+    "allow": [
+      "command(fd)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh"
+  },
+  "trustedWorkspaces": [
+    "/home/alice/.config/nvim",
+    "/home/alice/.config/tmux",
+    "/run/media/alice/F90366CF5F8F3F18/notes/coding/lua/resonance.nvim",
+    "/home/alice/Projects/code/zig/raylib-first",
+    "/home/alice",
+    "/home/alice/JellyDotFiles",
+    "/home/alice/dotfiles",
+    "/home/alice/dian.files",
+    "/run/media/alice/F90366CF5F8F3F18/qiu/management"
+  ]
+}
