@@ -12,7 +12,7 @@ depends = ["terminals", "cli", "desktop", "qt"]
 depends = ["foot", "ghostty", "kitty", "tmux"]
 
 [cli]
-depends = ["agy-hooks", "fastfetch", "fish", "git", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
+depends = ["agy", "agy-hooks", "fastfetch", "fish", "git", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
 
 [desktop]
 depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "luciole", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
@@ -21,6 +21,10 @@ depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdegloba
 depends = ["qt5ct", "qt6ct"]
 
 # --- Individual packages ---
+
+[agy.files]
+"configs/agy/settings.json" = "~/.gemini/antigravity-cli/settings.json"
+"configs/agy/statusline.sh" = "~/.gemini/antigravity-cli/statusline.sh"
 
 [dolphin.files]
 "configs/dolphin/dolphinrc" = "~/.config/dolphinrc"
