@@ -1,7 +1,6 @@
 [general]
 autostart = [
   "sh -c 'sleep 2 && fcitx5 -D'",
-  "otd-daemon",
   "systemctl --user start opentabletdriver",
   "env XDG_MENU_PREFIX=plasma- kbuildsycoca6",
   "noctalia",
