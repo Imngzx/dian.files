@@ -494,6 +494,10 @@ font_family = "PingFang HK"
 [widget.output_volume]
 peek = true
 
+    [widget.output_volume.actions]
+    scroll_down = "volume-down 2"
+    scroll_up = "volume-up 2"
+
 [widget.session]
 capsule = true
 capsule_border = "surface_container_highest"
