@@ -56,7 +56,7 @@
 "Mod+Ctrl+BracketRight" = { action = "window-consume-or-expel-right", repeat = false }
 
 # ── Apps (repeat=false for launchers) ───────────────────
-# "Mod+Return" = { action = "spawn:kitty", repeat = false }
+# Mod+Return is set dynamically by toggle/battery-mode.sh (ghostty on AC, foot on battery)
 "Mod+W" = { action = "spawn helium-browser", repeat = false }
 "Mod+T" = { action = "spawn Telegram", repeat = false }
 # "Mod+E" = { action = "spawn dolphin", repeat = false }

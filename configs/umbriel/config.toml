@@ -8,7 +8,6 @@ files = [
   # system
   "user/general.toml",
   "user/env.toml",
-  "toggle/battery_toggle.toml",
 
   # input
   "user/input.toml",
@@ -22,9 +21,12 @@ files = [
   "user/workspaces.toml",
 ]
 
-# colors, by noctalia autogen
+# dynamic / autogen overrides (loaded last so they win over base rules & keybinds)
 [include.optional]
-files = ["noctalia.toml"]
+files = [
+  "toggle/battery_toggle.toml",
+  "noctalia.toml",
+]
 
 # Browser Save/FileChooser portal uses Luciole via /usr/share/xdg-desktop-portal/umbriel-portals.conf
 # (xdg-desktop-portal-umbriel-git + luciole-git); reference mimeapps.list in dian.files/configs/mimeapps/ (not symlinked)

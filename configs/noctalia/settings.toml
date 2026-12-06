@@ -148,51 +148,9 @@ reserve_space = false
 show_dots = true
 
 [hooks]
-battery_charging = """powerprofilesctl set performance &&  echo ' [animation]
-    enabled = true
-
-    [appearance.blur]
-    passes = 4
-
-    [appearance.shadow]
-    enabled = true
-
-    [[window_rule]]
-    match.app_id = \"^(com.mitchellh.ghostty|kitty|code|foot)$\"
-    blur_optimized = false
-
-    [keybinds]
-    \"Mod+Return\" = { action = \"spawn ghostty\", repeat = false} '  > ~/.config/umbriel/toggle/battery_toggle.toml"""
-battery_discharging = """powerprofilesctl set power-saver && echo ' [animation]
-    enabled = false
-
-    [appearance.blur]
-    passes = 1
-
-    [[window_rule]]
-    match.app_id = \"^(com.mitchellh.ghostty|kitty|code|foot)$\"
-    blur_optimized = true
-
-    [appearance.shadow]
-    enabled = false
-
-    [keybinds]
-    \"Mod+Return\" = { action = \"spawn foot\", repeat = false} '  > ~/.config/umbriel/toggle/battery_toggle.toml"""
-battery_plugged = """powerprofilesctl set performance &&  echo ' [animation]
-    enabled = true
-
-    [appearance.blur]
-    passes = 4
-
-    [appearance.shadow]
-    enabled = true
-
-    [[window_rule]]
-    match.app_id = \"^(com.mitchellh.ghostty|kitty|code|foot)$\"
-    blur_optimized = false
-
-    [keybinds]
-    \"Mod+Return\" = { action = \"spawn ghostty\", repeat = false} '  > ~/.config/umbriel/toggle/battery_toggle.toml"""
+battery_charging = "~/.config/umbriel/toggle/battery-mode.sh ac"
+battery_discharging = "~/.config/umbriel/toggle/battery-mode.sh battery"
+battery_plugged = "~/.config/umbriel/toggle/battery-mode.sh ac"
 
 [hot_corners]
 enabled = true
