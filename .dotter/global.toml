@@ -25,6 +25,7 @@ depends = ["qt5ct", "qt6ct"]
 [agy.files]
 "configs/agy/settings.json" = "~/.gemini/antigravity-cli/settings.json"
 "configs/agy/statusline.sh" = "~/.gemini/antigravity-cli/statusline.sh"
+"configs/agy/skills/commit/SKILL.md" = "~/.gemini/config/skills/commit/SKILL.md"
 
 [dolphin.files]
 "configs/dolphin/dolphinrc" = "~/.config/dolphinrc"
