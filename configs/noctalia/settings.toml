@@ -379,7 +379,7 @@ umbriel_overview_type_to_launch_enabled = true
     launcher_placement = "attached"
     open_near_click_clipboard = true
     open_near_click_session = true
-    transparency_mode = "glass"
+    transparency_mode = "soft"
 
     [shell.screen_corners]
     enabled = true
