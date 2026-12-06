@@ -6,6 +6,7 @@ autostart = [
   "env XDG_MENU_PREFIX=plasma- kbuildsycoca6",
   "noctalia",
   "gnome-keyring-daemon --start --components=secrets,ssh",
+  "sh -c '~/.config/umbriel/toggle/battery-mode.sh auto'",
 ]
 
 mod_key = "Super"
