@@ -2,6 +2,28 @@
 set -euo pipefail
 
 TARGET="${XDG_CONFIG_HOME:-$HOME/.config}/umbriel/toggle/battery_toggle.toml"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/umbriel"
+STATE_FILE="$STATE_DIR/ac_brightness.state"
+
+read_sysfs_percent() {
+  local dir cur max pct
+  for dir in "$@"; do
+    [[ -r "$dir/brightness" && -r "$dir/max_brightness" ]] || continue
+    read -r cur < "$dir/brightness" || continue
+    read -r max < "$dir/max_brightness" || continue
+    if [[ "$cur" =~ ^[0-9]+$ && "$max" =~ ^[0-9]+$ && "$max" -gt 0 ]]; then
+      if (( cur == 0 )); then
+        pct=0
+      else
+        pct=$(( (cur * 100 + max - 1) / max ))
+        (( pct > 100 )) && pct=100
+      fi
+      echo "$pct"
+      return 0
+    fi
+  done
+  return 1
+}
 
 detect_mode() {
   local ps type online status found_mains=0
@@ -55,9 +77,24 @@ case "${1:-auto}" in
     ;;
 esac
 
+target_screen=""
+target_kbd=""
+
 if [[ "$mode" == "ac" ]]; then
   profile="performance"
-  brightness="100"
+  if [[ -f "$STATE_FILE" ]]; then
+    claimed="$STATE_DIR/.ac_brightness.claiming.$$"
+    if mv "$STATE_FILE" "$claimed" 2>/dev/null; then
+      while IFS='=' read -r key val; do
+        [[ "$val" =~ ^[0-9]+$ ]] || continue
+        case "$key" in
+          screen) target_screen="$val" ;;
+          kbd) target_kbd="$val" ;;
+        esac
+      done < "$claimed"
+      rm -f "$claimed"
+    fi
+  fi
   content='[animation]
 enabled = true
 
@@ -76,7 +113,17 @@ blur_optimized = false
 '
 else
   profile="power-saver"
-  brightness="40"
+  mkdir -p "$STATE_DIR"
+  if [[ ! -f "$STATE_FILE" ]]; then
+    saved_screen="$(read_sysfs_percent /sys/class/backlight/* || true)"
+    saved_kbd="$(read_sysfs_percent /sys/class/leds/*kbd_backlight* || true)"
+    (
+      set -C
+      printf 'screen=%s\nkbd=%s\n' "$saved_screen" "$saved_kbd" > "$STATE_FILE"
+    ) 2>/dev/null || true
+  fi
+  target_screen="40"
+  target_kbd="0"
   content='[animation]
 enabled = false
 
@@ -112,10 +159,16 @@ if [[ ! -f "$TARGET" || -L "$TARGET" ]] || ! cmp -s "$tmp" "$TARGET"; then
   fi
 fi
 
-if command -v noctalia >/dev/null 2>&1; then
+if [[ -n "$target_screen" || -n "$target_kbd" ]] && command -v noctalia >/dev/null 2>&1; then
   (
     for _ in 1 2 3 4 5; do
-      if noctalia msg brightness-set "$brightness" >/dev/null 2>&1; then
+      if noctalia msg status >/dev/null 2>&1; then
+        if [[ -n "$target_screen" ]]; then
+          noctalia msg brightness-set "$target_screen" >/dev/null 2>&1 || true
+        fi
+        if [[ -n "$target_kbd" ]]; then
+          noctalia msg keyboard-backlight-set "$target_kbd" >/dev/null 2>&1 || true
+        fi
         exit 0
       fi
       sleep 1
