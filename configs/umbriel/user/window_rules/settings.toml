@@ -9,8 +9,12 @@ blur_popups = false
 opacity = 0.75
 
 [[window_rule]]
-match.app_id = "^(dev.noctalia.luciole|org.kde.dolphin|kdesystemsettings)$"
+match.app_id = "^(org.kde.dolphin|kdesystemsettings)$"
 default_workspace = "files"
 blur = true
 blur_ignore_alpha = 0.5
 opacity = 0.9
+
+[[window_rule]]
+match.app_id = "^(dev.noctalia.luciole)"
+blur = true
