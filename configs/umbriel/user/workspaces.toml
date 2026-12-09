@@ -21,9 +21,6 @@ shortcuts = true             # keyboard badges on windows
 shortcut_keys = "1234567890"
 
 [[workspace]]
-name = "terminal"
-
-[[workspace]]
 name = "files"
 
 [[workspace]]
