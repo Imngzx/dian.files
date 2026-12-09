@@ -10,7 +10,6 @@ opacity = 0.75
 
 [[window_rule]]
 match.app_id = "^(org.kde.dolphin|kdesystemsettings)$"
-default_workspace = "files"
 blur = true
 blur_ignore_alpha = 0.5
 opacity = 0.9
