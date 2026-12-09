@@ -7,6 +7,12 @@
 #   TMUX_AGENT_NOTIFY=0   Disable desktop notification & sound
 #   TMUX_AGENT_SOUND=...  Custom sound file path, macOS sound name (default: Glass), or "none"
 
+# Do nothing inside Herdr panes (Herdr handles agent state & notifications via OSC 7501).
+if [[ -n "${HERDR_PANE_ID:-}${HERDR_WORKSPACE_ID:-}${HERDR_ENV:-}" ]]; then
+  printf '{"decision":"allow"}\n'
+  exit 0
+fi
+
 play_linux_sound() {
   local sound="${TMUX_AGENT_SOUND:-}"
   [[ "$sound" == "none" ]] && return 0

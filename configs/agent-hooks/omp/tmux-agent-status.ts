@@ -20,6 +20,11 @@ function runHook(script: string): void {
 export default function tmuxAgentStatus(pi: {
   on: (event: string, handler: (...args: unknown[]) => void) => void;
 }): void {
+  // Do nothing inside Herdr panes (Herdr handles agent state via OSC 7501).
+  if (process.env.HERDR_PANE_ID || process.env.HERDR_WORKSPACE_ID || process.env.HERDR_ENV) {
+    return;
+  }
+
   pi.on("agent_start", () => {
     runHook("tmux-agent-working.sh");
   });
