@@ -1,6 +1,9 @@
 schema_version = 1
 
 [browser]
+always_show_status_bar = true
+background_opacity = 0.75
+center_tabs = true
 chooser_view_mode = "list"
 compact_menus = false
 corner_radius_scale = 1.95
