@@ -120,6 +120,12 @@ if [[ "${1:-}" == "--spinner" ]]; then
   exit 0
 fi
 
+# Do nothing inside Herdr panes (Herdr tracks agent state via OSC 7501).
+if [[ -n "${HERDR_PANE_ID:-}${HERDR_WORKSPACE_ID:-}${HERDR_ENV:-}" ]]; then
+  printf '{}\n'
+  exit 0
+fi
+
 if [[ -n "${TMUX:-}" && -n "${TMUX_PANE:-}" ]]; then
   wid="$(tmux display-message -p -t "$TMUX_PANE" '#{window_id}' 2>/dev/null || true)"
   if [[ -n "$wid" ]]; then
