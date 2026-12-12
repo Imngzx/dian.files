@@ -4,7 +4,7 @@ set -euo pipefail
 install_plugin() {
   local dir="$1"
   local url="$2"
-  if [ -d "$dir/.git" ]; then
+  if [[ -d "$dir/.git" ]]; then
     echo "Updating $(basename "$dir")..."
     git -C "$dir" pull --ff-only
   else

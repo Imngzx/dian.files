@@ -5,19 +5,19 @@
 # Find the touchpad device by name
 TOUCHPAD_PATH=$(find /sys/devices -name "inhibited" -path "*input*" 2>/dev/null | while read f; do
     name_file="${f%/*}/name"
-    if [ -f "$name_file" ] && grep -qi touchpad "$name_file"; then
+    if [[ -f "$name_file" ]] && grep -qi touchpad "$name_file"; then
         echo "$f"
         break
     fi
 done | head -1)
 
-if [ -z "$TOUCHPAD_PATH" ] || [ ! -f "$TOUCHPAD_PATH" ]; then
+if [[ -z "$TOUCHPAD_PATH" ]] || [[ ! -f "$TOUCHPAD_PATH" ]]; then
     logger -t "keyd-touchpad" "Touchpad inhibited file not found"
     exit 1
 fi
 
 CURRENT=$(cat "$TOUCHPAD_PATH")
-if [ "$CURRENT" = "0" ]; then
+if [[ "$CURRENT" = "0" ]]; then
     echo 1 > "$TOUCHPAD_PATH"
     logger -t "keyd-touchpad" "Touchpad disabled"
     STATE="disabled"

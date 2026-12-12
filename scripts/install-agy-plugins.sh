@@ -5,7 +5,7 @@ PLUGINS_DIR="${HOME}/.gemini/config/plugins"
 TMP_DIR=""
 
 cleanup() {
-  if [ -n "${TMP_DIR}" ] && [ -d "${TMP_DIR}" ]; then
+  if [[ -n "${TMP_DIR}" ]] && [[ -d "${TMP_DIR}" ]]; then
     rm -rf "${TMP_DIR}"
   fi
 }
@@ -23,7 +23,7 @@ install_or_update_repo_plugin() {
   local url="$2"
   local dir="${PLUGINS_DIR}/${name}"
 
-  if [ -d "${dir}/.git" ]; then
+  if [[ -d "${dir}/.git" ]]; then
     echo "Updating ${name}..."
     git -C "${dir}" pull --ff-only
   else
@@ -34,12 +34,12 @@ install_or_update_repo_plugin() {
 
 ensure_github_mcp_root_config() {
   local dir="${PLUGINS_DIR}/github"
-  [ -d "${dir}" ] || return 0
+  [[ -d "${dir}" ]] || return 0
 
   # github/github-mcp-server places mcp.json under .gemini-plugin/, which
   # Antigravity's plugin loader ignores; mirror it at the plugin root without
   # overwriting existing user customizations (e.g. PAT headers).
-  if [ ! -f "${dir}/mcp.json" ]; then
+  if [[ ! -f "${dir}/mcp.json" ]]; then
     cat > "${dir}/mcp.json" <<'EOF'
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
@@ -53,7 +53,7 @@ ensure_github_mcp_root_config() {
 EOF
   fi
 
-  if [ ! -f "${dir}/mcp_config.json" ]; then
+  if [[ ! -f "${dir}/mcp_config.json" ]]; then
     cat > "${dir}/mcp_config.json" <<'EOF'
 {
   "mcpServers": {
@@ -89,7 +89,7 @@ install_pdf_plugin() {
 EOF
 
   agy plugin validate "${TMP_DIR}/pdf-plugin"
-  if [ -d "${PLUGINS_DIR}/pdf" ]; then
+  if [[ -d "${PLUGINS_DIR}/pdf" ]]; then
     agy plugin uninstall pdf
   fi
   agy plugin install "${TMP_DIR}/pdf-plugin"
