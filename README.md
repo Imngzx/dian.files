@@ -10,7 +10,7 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 - `.dotter/local.toml` — machine-local package selection (gitignored; copy from `.dotter/local.toml.example`)
 - `configs/` — user-space configs deployed by Dotter
 - `system/` — root-owned system configs (`keyd`, `systemd-resolved`, `intel-undervolt` — native Linux Intel only)
-- `scripts/` — helpers for system configs and tmux plugins
+- `scripts/` — helpers for system configs, tmux plugins, and `agy` plugins
 
 ## Usage
 
@@ -59,6 +59,7 @@ Declarative symlink-based dotfiles managed with [Dotter](https://github.com/Supe
 - `./scripts/setup-cloudflare-dns.sh` — configures `systemd-resolved` with Cloudflare DNS-over-TLS (`1.1.1.1`)
 - `./scripts/install-system.sh all` — installs `chaotic-aur`, `cloudflare-dns`, `keyd`, `intel-undervolt` (native Linux Intel only), `fcitx5` packages, and `pingfang`
 - `./scripts/install-tmux-plugins.sh` — clones/updates tmux plugins (`tpm`, `tmux-which-key`, `tmux-resurrect`, `tmux-continuum`)
+- `./scripts/install-agy-plugins.sh` — installs/updates Antigravity CLI (`agy`) plugins (`github`, `sonarqube`, `pdf`) and configures the root GitHub MCP manifest
 
 ## Windows (`ahk`, `noctty`)
 
