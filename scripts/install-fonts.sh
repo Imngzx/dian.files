@@ -11,7 +11,7 @@ install_maple_mono() {
 
   echo "Fetching latest Maple Mono NF CN release URL..."
   download_url="$(curl -s https://api.github.com/repos/subframe7536/maple-font/releases/latest | grep "browser_download_url.*MapleMono-NF-CN-unhinted.zip" | cut -d '"' -f 4)"
-  if [ -z "$download_url" ]; then
+  if [[ -z "$download_url" ]]; then
     echo "Failed to resolve Maple Mono download URL." >&2
     return 1
   fi
