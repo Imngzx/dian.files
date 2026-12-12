@@ -37,11 +37,9 @@ trap 'rm -f "$tmp"' EXIT
 
 echo "Downloading $asset from GitHub Releases..."
 if command -v curl >/dev/null 2>&1; then
-  curl -fsSL -o "$tmp" "$url"
-elif command -v wget >/dev/null 2>&1; then
-  wget -qO "$tmp" "$url"
+  curl --proto "=https" -fsSL -o "$tmp" "$url"
 else
-  echo "Error: curl or wget is required." >&2
+  echo "Error: curl is required." >&2
   exit 1
 fi
 

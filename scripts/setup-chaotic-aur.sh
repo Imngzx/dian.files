@@ -17,7 +17,7 @@ if ! sudo pacman-key --recv-key "$KEY_ID" --keyserver keyserver.ubuntu.com; then
   echo "==> HKP keyserver failed; falling back to HTTPS key fetch..."
   tmp_key="$(mktemp)"
   trap 'rm -f "$tmp_key"' EXIT
-  curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x${KEY_ID}" -o "$tmp_key"
+  curl --proto "=https" -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x${KEY_ID}" -o "$tmp_key"
   sudo pacman-key --add "$tmp_key"
 fi
 
