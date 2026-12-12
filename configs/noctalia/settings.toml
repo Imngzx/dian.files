@@ -353,6 +353,7 @@ polkit_agent = true
 polkit_colorize_icons = true
 screen_time_colorize_icons = true
 show_close_buttons = false
+show_location = false
 time_format = "{:%-I:%M}"
 umbriel_audio_provider_enabled = true
 umbriel_overview_close_on_launch_enabled = true
