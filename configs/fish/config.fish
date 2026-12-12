@@ -68,6 +68,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
     fish_add_path "$HOME/go/bin"
     fish_add_path "$HOME/.bun/bin"
     fish_add_path "/home/linuxbrew/.linuxbrew/bin"
+    fish_add_path "$HOME/.local/share/sonarqube-cli/bin"
 
     zoxide init fish | source
 end
