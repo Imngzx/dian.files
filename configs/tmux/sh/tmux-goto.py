@@ -770,14 +770,14 @@ def activate_row(row: Row, client_tty: str) -> None:
     run_tmux(cmd)
 
 
-def main() -> int:
+def main() -> None:
     if not sys.stdin.isatty() or not sys.stdout.isatty():
-        return 0
+        return
 
     pal = load_palette()
     sessions, cur_session, cur_window, client_tty = load_tmux_state()
     if not sessions:
-        return 0
+        return
 
     query = ""
     search_mode = False
@@ -906,14 +906,14 @@ def main() -> int:
                 continue
 
             if key == "CTRL_C":
-                return 0
+                return
 
             if search_mode:
                 if key == "ESC":
                     search_mode = False
                 elif key == "ENTER" and rows and 0 <= selected < len(rows):
                     activate_row(rows[selected], client_tty)
-                    return 0
+                    return
                 elif key == "UP" and rows:
                     selected = (selected - 1) % len(rows)
                 elif key == "DOWN" and rows:
@@ -961,7 +961,7 @@ def main() -> int:
                     has_working = any(row.window and row.window.working for row in rows)
                     selected = 0
                     continue
-                return 0
+                return
             elif key in ("j", "DOWN") and rows:
                 selected = (selected + 1) % len(rows)
             elif key in ("k", "UP") and rows:
@@ -994,7 +994,7 @@ def main() -> int:
                 selected = 0
             elif key == "ENTER" and rows and 0 <= selected < len(rows):
                 activate_row(rows[selected], client_tty)
-                return 0
+                return
     finally:
         signal.set_wakeup_fd(old_wakeup)
         os.close(sig_r)
@@ -1005,4 +1005,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
