@@ -9,7 +9,7 @@ default_target_type = "symbolic"
 depends = ["terminals", "cli", "desktop", "qt"]
 
 [terminals]
-depends = ["foot", "ghostty", "kitty", "tmux"]
+depends = ["foot", "ghostty", "kitty", "rex", "tmux"]
 
 [cli]
 depends = ["agy", "agy-hooks", "fastfetch", "fish", "git", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
@@ -88,6 +88,9 @@ depends = ["qt5ct", "qt6ct"]
 [qt6ct.files]
 "configs/qt6ct" = "~/.config/qt6ct"
 
+[rex.files]
+"configs/rex/init.lua" = "~/.config/rex/init.lua"
+
 [sonora.files]
 "configs/sonora/settings.json" = "~/.config/sonora/settings.json"
 "configs/sonora/themes/noctalia.json" = { target = "~/.config/sonora/themes/noctalia.json", type = "template" }
@@ -126,7 +129,7 @@ depends = ["agy-hooks", "claude-hooks", "codex-hooks", "omp-hooks"]
 # --- Windows packages ---
 
 [windows]
-depends = ["ahk", "noctty"]
+depends = ["ahk", "noctty", "rex-windows"]
 
 [ahk.files]
 "configs/ahk/keyd-windows.ahk" = { target = "~/Documents/KeydWindows/keyd-windows.ahk", type = "template" }
@@ -135,3 +138,6 @@ depends = ["ahk", "noctty"]
 "configs/noctty/config.ghostty" = "~/AppData/Local/noctty/config.ghostty"
 "configs/ghostty/shaders/neovide.glsl" = "~/AppData/Local/noctty/shaders/neovide.glsl"
 "configs/ghostty/themes/noctalia" = "~/AppData/Local/noctty/themes/noctalia"
+
+[rex-windows.files]
+"configs/rex/init.lua" = "~/AppData/Roaming/rex/init.lua"
