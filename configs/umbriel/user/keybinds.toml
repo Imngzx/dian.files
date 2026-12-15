@@ -88,6 +88,7 @@
 "Mod+I" = { action = "workspace-previous", repeat = false }
 "Mod+U" = { action = "workspace-next", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
 # Move window to workspace
 "Ctrl+Mod+I" = "window-move-to-workspace-previous"
