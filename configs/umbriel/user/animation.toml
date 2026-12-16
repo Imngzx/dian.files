@@ -64,5 +64,5 @@ curve = "appleEase"
 dim = 0.0
 
 [animation.layers]
-enabled = true
+enabled = false
 curve = "appleEase"
