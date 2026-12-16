@@ -9,9 +9,10 @@ end
 -- Prefix passthrough (press Ctrl+B twice to send literal Ctrl+B)
 rex.bind(lead("ctrl+b"), "pane.send_key", { key = "ctrl+b" })
 
--- Keep Ctrl+D (shell EOF) and Ctrl+K (shell kill-line) free
+-- Keep Ctrl+D (shell EOF), Ctrl+K (shell kill-line), and Ctrl+N free
 rex.unbind("ctrl+d")
 rex.unbind("ctrl+k")
+rex.unbind("ctrl+n")
 
 -- Reload config
 rex.bind(lead("shift+r"), "client.config.reload")
