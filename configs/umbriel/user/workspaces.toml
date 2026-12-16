@@ -21,10 +21,10 @@ shortcuts = true             # keyboard badges on windows
 shortcut_keys = "1234567890"
 
 [[workspace]]
-name = "chat"
-
-[[workspace]]
 name = "game"
 
 [[workspace]]
 name = "songs"
+
+[[workspace]]
+name = "chat"
