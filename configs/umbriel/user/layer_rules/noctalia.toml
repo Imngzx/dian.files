@@ -1,7 +1,15 @@
 
 # Noctalia v5 shell
 [[layer_rule]]
-match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+match.namespace = [
+  '^noctalia-bar-[^"]+$',
+  '^noctalia-notification$',
+  '^noctalia-dock$',
+  '^noctalia-panel$',
+  '^noctalia-attached-panel$',
+  '^noctalia-osd$',
+  '^noctalia-desktop-widget-[^"]*$',
+]
 blur = true
 blur_ignore_alpha = 0.5
 blur_popups = true

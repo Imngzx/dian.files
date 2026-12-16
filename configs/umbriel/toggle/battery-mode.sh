@@ -105,7 +105,12 @@ passes = 4
 enabled = true
 
 [[window_rule]]
-match.app_id = "^(com\\.mitchellh\\.ghostty|kitty|code|foot)$"
+match.app_id = [
+  "^com\\.mitchellh\\.ghostty$",
+  "^kitty$",
+  "^code$",
+  "^foot$",
+]
 blur_optimized = false
 
 [keybinds]
@@ -134,7 +139,12 @@ passes = 1
 enabled = false
 
 [[window_rule]]
-match.app_id = "^(com\\.mitchellh\\.ghostty|kitty|code|foot)$"
+match.app_id = [
+  "^com\\.mitchellh\\.ghostty$",
+  "^kitty$",
+  "^code$",
+  "^foot$",
+]
 blur_optimized = true
 
 [keybinds]
