@@ -11,3 +11,14 @@ default_floating = true
 match.app_id = "Steam"
 default_workspace = "game"
 default_floating = false
+
+# Auto-detect games via Wayland content-type protocol
+[[window_rule]]
+match.content_type = "game"
+default_workspace = "game"
+blur = false
+shadow = false
+vrr = "fullscreen"
+tearing = true
+hdr = "fullscreen"
+confine_pointer = true
