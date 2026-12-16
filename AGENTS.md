@@ -64,7 +64,7 @@ fish -n configs/fish/config.fish
 kitty --debug-config
 ghostty --check-config
 foot --check-config
-umbriel validate
+umbriel config validate
 starship print-config
 fastfetch --config configs/fastfetch/config.jsonc
 ```
