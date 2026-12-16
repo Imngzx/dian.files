@@ -1,15 +1,24 @@
 schema_version = 1
 
 [browser]
+accessed_column_width = 156
 always_show_status_bar = true
 background_opacity = 0.75
 center_tabs = true
 chooser_view_mode = "list"
 compact_menus = false
 corner_radius_scale = 1.95
+created_column_width = 156
 directories_first = true
 group_by = "none"
+group_column_width = 128
 hidden_last = false
+items_column_width = 96
+location_column_width = 260
+modified_column_width = 156
+name_column_width = 436
+owner_column_width = 128
+permissions_column_width = 112
 show_accessed_column = false
 show_created_column = false
 show_group_column = false
@@ -20,5 +29,7 @@ show_owner_column = false
 show_permissions_column = false
 show_size_column = true
 show_type_column = true
+size_column_width = 118
 sort_by = "name"
 sort_descending = true
+type_column_width = 152
