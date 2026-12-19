@@ -67,7 +67,7 @@ start = [ "group:g5", "group:g1", "active_window" ]
     enabled = true
     fill = "surface_container"
     id = "g5"
-    members = [ "widget", "bar", "monitor" ]
+    members = [ "bar_2", "bar", "monitor" ]
     opacity = 0.5
     padding = 6.0
 
@@ -342,7 +342,7 @@ background_opacity = 0.6499999854713678
 
 [plugins]
 auto_update = "none"
-enabled = [ "noctalia/kaomoji", "thepunkoff/pomodoro", "noctalia/umbriel-companion", "muhammadessam/umbriel-monitor-control" ]
+enabled = [ "noctalia/kaomoji", "noctalia/umbriel-companion", "muhammadessam/umbriel-monitor-control", "noctalia/timer" ]
 
 [shell]
 app_icon_color = "primary"
@@ -447,6 +447,10 @@ title_scroll = "on_hover"
 [widget.bar]
 type = "noctalia/umbriel-companion:bar"
 
+[widget.bar_2]
+show_idle_on_horizontal = false
+type = "noctalia/timer:bar"
+
 [widget.battery]
 display_mode = "graphic"
 font_family = "PingFang HK"
@@ -526,11 +530,6 @@ font_family = "PingFang HK"
 [widget.volume]
 font_family = "PingFang HK"
 show_label = false
-
-[widget.widget]
-capsule = true
-capsule_opacity = 0.5
-type = "thepunkoff/pomodoro:widget"
 
 [widget.workspaces]
 capsule = true
