@@ -21,5 +21,4 @@ offset_x = 0
 offset_y = 3
 
 [appearance.tab_bar]
-style = "titles"
 font = "PingFang HK"
