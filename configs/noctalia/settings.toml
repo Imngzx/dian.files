@@ -7,8 +7,7 @@ colorize_icons = true
 enabled = true
 
 [bar.default]
-background_opacity = 0.6399999856948853
-border = "#8E8F90"
+background_opacity = 0.6199999861419201
 border_width = 0.5
 center = [ "group:g4" ]
 concave_edge_corners = false
