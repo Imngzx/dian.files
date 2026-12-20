@@ -1,72 +1,115 @@
-# dotfiles (Dotter)
+<div align="center">
 
-Declarative symlink-based dotfiles managed with [Dotter](https://github.com/SuperCuber/dotter).
+# dian.files
 
-![](img/README/preview.webp)
+Declarative symlink-based dotfiles.
 
-## Layout
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
+![Windows / WSL](https://img.shields.io/badge/Windows_%2F_WSL-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+[![Dotter](https://img.shields.io/badge/Managed_with-Dotter-CE422B?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/SuperCuber/dotter)
+[![Neovim](https://img.shields.io/badge/Neovim-stellar--vim-57A143?style=for-the-badge&logo=neovim&logoColor=white)](https://github.com/Imngzx/stellar-vim)
 
-- `.dotter/global.toml` — packages, preset groups (`all`, `terminals`, `cli`, `desktop`, `qt`, `agent-hooks`, `windows`), and symlink targets
-- `.dotter/local.toml` — machine-local package selection (gitignored; copy from `.dotter/local.toml.example`)
-- `configs/` — user-space configs deployed by Dotter
-- `system/` — root-owned system configs (`keyd`, `systemd-resolved`, `intel-undervolt` — native Linux Intel only)
-- `scripts/` — helpers for system configs, tmux plugins, and `agy` plugins
+![Desktop preview](img/README/preview.webp)
 
-## Usage
+</div>
 
-1. Install Dotter:
+---
 
-   - **Linux / WSL / macOS (Apple Silicon):** `./scripts/install-dotter.sh` (downloads the official prebuilt binary to `~/.local/bin/dotter`, no Rust needed)
-   - **Package managers:** `paru -S dotter-rs-bin` (Arch), `brew install dotter` (macOS/Linuxbrew), `scoop install dotter` or `winget install -e --id SuperCuber.Dotter` (Windows), or `cargo install dotter`
+## Overview
 
-2. Create `.dotter/local.toml` from the example and choose what to deploy:
+Packages and preset groups are defined in [`.dotter/global.toml`](.dotter/global.toml):
 
-   ```bash
-   cp .dotter/local.toml.example .dotter/local.toml
-   ```
+| Group | Included packages |
+| :--- | :--- |
+| **`terminals`** | `foot`, `ghostty`, `kitty`, `rex`, `tmux` |
+| **`cli`** | `agy`, `agy-hooks`, `fastfetch`, `fish`, `git`, `lazygit`, `mpv`, `omp-hooks`, `starship`, `yazi` |
+| **`desktop`** | `dolphin`, `fcitx5`, `fcitx5-themes`, `herdr`, `herdr-app`, `kdeglobals`, `luciole`, `mangohud`, `noctalia`, `opentabletdriver`, `sonora`, `umbriel` |
+| **`qt`** | `qt5ct`, `qt6ct` |
+| **`agent-hooks`** | `agy-hooks`, `omp-hooks`, `claude-hooks`, `codex-hooks` *(the latter two are opt-in)* |
+| **`windows`** | `ahk`, `noctty`, `rex-windows` |
 
-   - **Linux:** `packages = ["all"]` (deploys `terminals`, `cli`, `desktop`, `qt`, including `agy-hooks` and `omp-hooks`; add `claude-hooks` / `codex-hooks` if needed)
-   - **Windows:** `packages = ["windows"]` (Windows-specific only: `ahk` and `noctty`)
-   - **Subset:** list any individual packages or groups (e.g. `packages = ["terminals", "cli"]`)
+## Repository Layout
 
-3. Preview changes first:
+| Path | Description |
+| :--- | :--- |
+| [`.dotter/global.toml`](.dotter/global.toml) | Tracked package definitions, preset groups, and symlink targets |
+| [`.dotter/local.toml.example`](.dotter/local.toml.example) | Template for machine-local package selection (copy to gitignored `.dotter/local.toml`) |
+| [`configs/`](configs/) | User-space application configs deployed via Dotter symlinks |
+| [`system/`](system/) | Root-owned system configs (`keyd`, `systemd-resolved`, `intel-undervolt` — native Linux Intel only) |
+| [`scripts/`](scripts/) | Setup & helper scripts for Dotter, fonts, system configs, plugins, and WSL sync |
 
-   ```bash
-   dotter deploy --dry-run
-   ```
+## Quick Start
 
-4. Deploy symlinks:
+### 1. Install Dotter
 
-   ```bash
-   dotter deploy
-   ```
+- **Linux / WSL / macOS (Apple Silicon):**
 
-   *(If existing files or old `JellyDotFiles` symlinks conflict, inspect them first or pass `--force` only after verifying backups.)*
+  ```bash
+  ./scripts/install-dotter.sh
+  ```
 
-> **Note when migrating from `JellyDotFiles` directory symlinks:**
-> Dotter creates real directories and symlinks individual files inside them (preventing runtime logs/caches from polluting git). Before running `dotter deploy` on `herdr`, `herdr-app`, or `noctalia`, replace the old directory symlink with a real directory (preserving any runtime state/plugins you want to keep from `~/JellyDotFiles/items/<name>/src`).
+  Downloads the official prebuilt binary to `~/.local/bin/dotter` (no Rust toolchain needed).
 
-## Intentionally excluded
+- **Package managers:**
+  - **Arch:** `paru -S dotter-rs-bin`
+  - **macOS / Linuxbrew:** `brew install dotter`
+  - **Windows:** `scoop install dotter` or `winget install -e --id SuperCuber.Dotter`
+  - **Cargo:** `cargo install dotter`
 
-- **Neovim (`nvim`)** — managed in its own [repository](https://github.com/Imngzx/stellar-vim).
+### 2. Choose machine-local packages
+
+```bash
+cp .dotter/local.toml.example .dotter/local.toml
+```
+
+- **Linux (default):** `packages = ["all"]` — deploys `terminals`, `cli`, `desktop`, `qt` (includes `agy-hooks` and `omp-hooks`; add `claude-hooks` / `codex-hooks` if needed)
+- **Windows:** `packages = ["windows"]` — deploys `ahk`, `noctty`, and `rex-windows`
+- **Custom subset:** list any mix of groups or individual packages (e.g. `packages = ["terminals", "cli"]`)
+
+### 3. Preview and deploy
+
+```bash
+dotter deploy --dry-run
+dotter deploy
+```
+
+> [!TIP]
+> Always inspect `dotter deploy --dry-run` before deploying. If existing files conflict, diff or back them up before passing `--force`.
+
+<details>
+<summary>Migrating from old <code>JellyDotFiles</code> directory symlinks</summary>
+
+Dotter creates real target directories and symlinks individual tracked files inside them so runtime logs and caches never pollute Git. Before running `dotter deploy` on `herdr`, `herdr-app`, or `noctalia`, replace the old directory symlink with a real directory (preserving any runtime state or plugins you want to keep from `~/JellyDotFiles/items/<name>/src`).
+
+</details>
+
+## Scripts & System Setup
+
+| Script | Purpose |
+| :--- | :--- |
+| [`./scripts/install-dotter.sh`](scripts/install-dotter.sh) | Installs the prebuilt `dotter` binary into `~/.local/bin/dotter` (Linux x64/arm64, WSL, macOS arm64) |
+| [`./scripts/install-fonts.sh all`](scripts/install-fonts.sh) | Installs `maple-mono`, `google-sans-flex`, and `pingfang` |
+| [`./scripts/setup-chaotic-aur.sh`](scripts/setup-chaotic-aur.sh) | Idempotently enables Chaotic-AUR on Arch (with HTTPS key fallback if HKP is blocked) |
+| [`./scripts/setup-cloudflare-dns.sh`](scripts/setup-cloudflare-dns.sh) | Configures `systemd-resolved` with Cloudflare DNS-over-TLS (`1.1.1.1`) |
+| [`./scripts/install-system.sh all`](scripts/install-system.sh) | Runs `chaotic-aur`, `cloudflare-dns`, `keyd`, `intel-undervolt` (native Linux Intel only), `fcitx5` packages, and `pingfang` |
+| [`./scripts/install-tmux-plugins.sh`](scripts/install-tmux-plugins.sh) | Clones/updates tmux plugins (`tpm`, `tmux-which-key`, `tmux-resurrect`, `tmux-continuum`) |
+| [`./scripts/install-agy-plugins.sh`](scripts/install-agy-plugins.sh) | Installs/updates Antigravity CLI (`agy`) plugins (`github`, `sonarqube`, `pdf`) and mirrors the root GitHub MCP manifest |
+
+## Windows & WSL (`ahk`, `noctty`, `rex-windows`)
+
+- **Native Windows Dotter** (`packages = ["windows"]` in `.dotter/local.toml`):
+  - **`ahk`** — deploys `keyd-windows.ahk` as a regular file (`type = "template"`) to `~/Documents/KeydWindows/keyd-windows.ahk`
+  - **`noctty`** — deploys to `~/AppData/Local/noctty` (sharing `shaders/` and `themes/` with [`configs/ghostty`](configs/ghostty))
+  - **`rex-windows`** — deploys `init.lua` and `themes/noctalia` to `~/AppData/Roaming/rex`
+- **From WSL:**
+  - [`./scripts/deploy-noctty-wsl.sh`](scripts/deploy-noctty-wsl.sh) — copies dereferenced Noctty config, shaders, and themes into `%LOCALAPPDATA%\noctty`
+  - [`./scripts/deploy-rex-wsl.sh`](scripts/deploy-rex-wsl.sh) — copies `init.lua` and `themes/noctalia` into `%APPDATA%\rex` and imports the theme into Rex (see [`configs/rex/windows-wsl.md`](configs/rex/windows-wsl.md) for Windows + WSL 2 notes)
+
+## Intentionally Excluded
+
+- **Neovim (`nvim`)** — maintained in its own repository: [Imngzx/stellar-vim](https://github.com/Imngzx/stellar-vim).
+- **Reference-only configs** — [`configs/mimeapps/mimeapps.list`](configs/mimeapps/mimeapps.list) is tracked for reference and not symlinked by Dotter.
 - **Inactive items** — `fuzzel`, `niri`, `xdg-desktop-portal`, and local font items not currently present on this machine.
-
-## Fonts & System Scripts
-
-- `./scripts/install-dotter.sh` — downloads the official prebuilt `dotter` binary into `~/.local/bin/dotter` (Linux x64/arm64, WSL, macOS arm64)
-- `./scripts/install-fonts.sh all` — installs `maple-mono`, `google-sans-flex`, and `pingfang`
-- `./scripts/setup-chaotic-aur.sh` — idempotently enables Chaotic-AUR on Arch (with HTTPS key fallback if HKP is blocked)
-- `./scripts/setup-cloudflare-dns.sh` — configures `systemd-resolved` with Cloudflare DNS-over-TLS (`1.1.1.1`)
-- `./scripts/install-system.sh all` — installs `chaotic-aur`, `cloudflare-dns`, `keyd`, `intel-undervolt` (native Linux Intel only), `fcitx5` packages, and `pingfang`
-- `./scripts/install-tmux-plugins.sh` — clones/updates tmux plugins (`tpm`, `tmux-which-key`, `tmux-resurrect`, `tmux-continuum`)
-- `./scripts/install-agy-plugins.sh` — installs/updates Antigravity CLI (`agy`) plugins (`github`, `sonarqube`, `pdf`) and configures the root GitHub MCP manifest
-
-## Windows (`ahk`, `noctty`)
-
-- **Native Windows Dotter:** set `packages = ["windows"]` in `.dotter/local.toml`:
-  - `ahk` deploys `keyd-windows.ahk` as a regular file (`type = "template"`) to `~/Documents/KeydWindows/keyd-windows.ahk`
-  - `noctty` deploys to `~/AppData/Local/noctty` (sharing `shaders/` and `themes/` with `configs/ghostty`)
-- **From WSL:** run `./scripts/deploy-noctty-wsl.sh` (copies dereferenced files into `%LOCALAPPDATA%\noctty`).
 
 ## Dual Remote (GitHub + Codeberg)
 
