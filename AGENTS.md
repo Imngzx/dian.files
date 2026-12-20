@@ -52,6 +52,7 @@ dotter undeploy --dry-run  # preview removing managed symlinks
 - **Fish (`fish`):** Keep secrets (API keys, tokens) out of `configs/fish/config.fish`; store them in an untracked file such as `~/.config/fish/conf.d/secrets.fish` (`chmod 600`).
 - **Windows (`noctty`):** Configured under `[windows]` / `[noctty]` in `.dotter/global.toml` (shares `shaders/` and `themes/` with `configs/ghostty`), with a WSL copy helper in `scripts/deploy-noctty-wsl.sh`.
 - **Root-owned / external resources:** Use `scripts/install-system.sh`, `scripts/install-fonts.sh`, and `scripts/install-tmux-plugins.sh`. Copy upstream URLs verbatim; never guess or normalize them.
+- **README screenshots (`img/README/`):** Convert screenshots to WebP instead of committing raw PNGs so they render on both GitHub and Codeberg without bloating `.git`; overwrite `img/README/preview.webp` via `magick <screenshot.png> -quality 85 img/README/preview.webp`.
 
 ## 5. Validation
 
