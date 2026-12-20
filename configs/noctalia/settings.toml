@@ -403,7 +403,6 @@ builtin = "Rosé Pine"
 custom_palette = "image-2026-02-15-01-00-56-mc"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "foot", "ghostty", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
@@ -415,16 +414,16 @@ transition = [ "disc" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/alice/Pictures/wallhaven-8g88q2.jpg"
+    path = "/home/alice/Pictures/marianqueen.jpg"
 
     [wallpaper.last]
-    path = "/home/alice/Pictures/wallhaven-8g88q2.jpg"
+    path = "/home/alice/Pictures/marianqueen.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/alice/Pictures/wallhaven-8g88q2.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/alice/Pictures/wallhaven-8g88q2.jpg"
+    path = "/home/alice/Pictures/marianqueen.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/alice/Pictures/image_2026-02-15_01-00-56.png"
