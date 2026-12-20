@@ -90,6 +90,7 @@ depends = ["qt5ct", "qt6ct"]
 
 [rex.files]
 "configs/rex/init.lua" = "~/.config/rex/init.lua"
+"configs/rex/themes/noctalia" = "~/.config/rex/themes/noctalia"
 
 [sonora.files]
 "configs/sonora/settings.json" = "~/.config/sonora/settings.json"
@@ -141,3 +142,4 @@ depends = ["ahk", "noctty", "rex-windows"]
 
 [rex-windows.files]
 "configs/rex/init.lua" = "~/AppData/Roaming/rex/init.lua"
+"configs/rex/themes/noctalia" = "~/AppData/Roaming/rex/themes/noctalia"
