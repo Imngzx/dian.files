@@ -6,6 +6,7 @@ match.app_id = [
   '^code$',
   '^neovide$',
   '^dev\.zed\.Zed$',
+  '^app\.liten\.Gram$'
 ]
 opacity = 0.85
 blur_optimized = true

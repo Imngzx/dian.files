@@ -347,6 +347,7 @@ enabled = [ "noctalia/kaomoji", "noctalia/umbriel-companion", "muhammadessam/umb
 app_icon_color = "primary"
 corner_radius_scale = 0.9500000141561031
 font_family = "PingFang HK"
+lang = "ja"
 password_style = "random"
 polkit_agent = true
 polkit_colorize_icons = true
@@ -406,7 +407,7 @@ source = "wallpaper"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "foot", "ghostty", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
-    community_ids = [ "sonora", "cressida", "telegram", "obs", "herdr", "herdr-app", "starship", "tmux", "yazi" ]
+    community_ids = [ "sonora", "cressida", "telegram", "zed", "obs", "herdr", "herdr-app", "starship", "tmux", "yazi" ]
 
 [wallpaper]
 directory = "/home/alice/Pictures"
