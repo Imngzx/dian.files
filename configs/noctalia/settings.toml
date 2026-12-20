@@ -420,7 +420,7 @@ transition_on_startup = true
     path = "/home/alice/Pictures/marianqueen.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/alice/Pictures/wallhaven-8g88q2.jpg"
+    path = "/home/alice/Pictures/marianqueen.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/alice/Pictures/marianqueen.jpg"
