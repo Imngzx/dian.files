@@ -4,7 +4,7 @@
 
 Declarative symlink-based dotfiles.
 
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org/)
 ![Windows / WSL](https://img.shields.io/badge/Windows_%2F_WSL-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 [![Dotter](https://img.shields.io/badge/Managed_with-Dotter-CE422B?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/SuperCuber/dotter)
 [![Neovim](https://img.shields.io/badge/Neovim-stellar--vim-57A143?style=for-the-badge&logo=neovim&logoColor=white)](https://github.com/Imngzx/stellar-vim)
