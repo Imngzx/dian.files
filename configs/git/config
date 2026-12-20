@@ -1,0 +1,75 @@
+# ----- User -----
+[user]
+	name = Imngzx
+	email = 117638365+Imngzx@users.noreply.github.com
+	signingkey = CE8B89DB892A78F7D406E5BD44932EDB91F5447B
+
+# Codeberg identity for Codeberg-only repos; GitHub include comes after so
+# dual-remote mirrored repos (GitHub + Codeberg) keep the GitHub identity.
+[includeIf "hasconfig:remote.*.url:https://codeberg.org/**"]
+	path = ./site.codeberg.gitconfig
+[includeIf "hasconfig:remote.*.url:git@codeberg.org:*/**"]
+	path = ./site.codeberg.gitconfig
+[includeIf "hasconfig:remote.*.url:ssh://git@codeberg.org/**"]
+	path = ./site.codeberg.gitconfig
+
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+	path = ./site.github.gitconfig
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+	path = ./site.github.gitconfig
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/**"]
+	path = ./site.github.gitconfig
+
+# ----- Basic -----
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+	autocrlf = input
+	symlinks = true
+[help]
+	autocorrect = prompt
+
+# ----- Display -----
+[color]
+	interactive = true
+[column]
+	ui = auto
+
+# ----- Workflow -----
+[commit]
+	gpgsign = true
+	verbose = true
+[pull]
+	rebase = true
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[rebase]
+	updateRefs = true
+[rerere]
+	enabled = true
+	autoupdate = true
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+[merge]
+	conflictStyle = zdiff3
+
+# ----- Credentials -----
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://codeberg.org"]
+	helper =
+	helper = "!f() { if [ -n \"$WSL_DISTRO_NAME\" ]; then git credential-store \"$@\"; else /usr/lib/git-core/git-credential-libsecret \"$@\"; fi; }; f"

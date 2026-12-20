@@ -49,8 +49,9 @@ depends = ["qt5ct", "qt6ct"]
 "configs/ghostty" = "~/.config/ghostty"
 
 [git.files]
-"configs/git/gitconfig" = "~/.gitconfig"
-"configs/git/gitconfig-codeberg" = "~/.gitconfig-codeberg"
+"configs/git/config" = "~/.config/git/config"
+"configs/git/site.codeberg.gitconfig" = "~/.config/git/site.codeberg.gitconfig"
+"configs/git/site.github.gitconfig" = "~/.config/git/site.github.gitconfig"
 
 [herdr.files]
 "configs/herdr" = "~/.config/herdr"
