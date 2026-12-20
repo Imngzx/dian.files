@@ -2,7 +2,7 @@
 
 Declarative symlink-based dotfiles managed with [Dotter](https://github.com/SuperCuber/dotter).
 
-![](img/README/2026-11-30-09-02-37.png)
+![](img/README/preview.webp)
 
 ## Layout
 
