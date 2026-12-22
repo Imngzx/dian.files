@@ -19,6 +19,7 @@ modified_column_width = 156
 name_column_width = 436
 owner_column_width = 128
 permissions_column_width = 112
+restore_last_window = true
 show_accessed_column = false
 show_created_column = false
 show_group_column = false
