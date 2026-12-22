@@ -31,5 +31,5 @@ show_size_column = true
 show_type_column = true
 size_column_width = 118
 sort_by = "name"
-sort_descending = true
+sort_descending = false
 type_column_width = 152
