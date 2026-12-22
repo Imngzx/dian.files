@@ -26,8 +26,7 @@
 "Mod+Shift+R" = { action = "window-cycle-primary-extent-back", repeat = false }
 "Mod+D" = { action = "window-cycle-secondary-extent", repeat = false }
 "Mod+Shift+D" = { action = "window-cycle-secondary-extent-back", repeat = false }
-"Mod+C" = "column-center"
-"Mod+Shift+X" = "window-center"
+"Mod+C" = { action = "spawn umbriel msg column-center; umbriel msg window-center", repeat = false }
 
 # Window focus (vim-style + last)
 "Mod+H" = "window-focus-left"
