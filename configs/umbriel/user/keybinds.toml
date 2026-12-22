@@ -8,8 +8,7 @@
 
 # ── Scratchpad (implicit default) ───────────────────────
 "Mod+Space" = { action = "scratchpad-toggle", repeat = false }
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Shift+Space" = { action = "window-toggle-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
 "Mod+Alt+Space" = "scratchpad-window-show-next"
 "Mod+Alt+Shift+Space" = "scratchpad-window-show-previous"
@@ -47,12 +46,8 @@
 "Alt+Mod+L" = { action = "window-swap-right", repeat = false }
 
 # Consume/expel
-"Mod+BracketLeft" = { action = "window-consume-left", repeat = false }
-"Mod+BracketRight" = { action = "window-consume-right", repeat = false }
-"Mod+Shift+BracketLeft" = { action = "window-consume-from-left", repeat = false }
-"Mod+Shift+BracketRight" = { action = "window-consume-from-right", repeat = false }
-"Mod+Ctrl+BracketLeft" = { action = "window-consume-or-expel-left", repeat = false }
-"Mod+Ctrl+BracketRight" = { action = "window-consume-or-expel-right", repeat = false }
+"Mod+BracketLeft" = { action = "window-consume-or-expel-left", repeat = false }
+"Mod+BracketRight" = { action = "window-consume-or-expel-right", repeat = false }
 
 # ── Apps (repeat=false for launchers) ───────────────────
 # Mod+Return is set dynamically by toggle/battery-mode.sh (ghostty on AC, foot on battery)
@@ -69,8 +64,6 @@
 "Mod+Shift+P" = "column-move-tab-previous"
 "Ctrl+Mod+Tab" = "column-focus-tab-next"
 "Ctrl+Shift+Mod+Tab" = "column-focus-tab-previous"
-"Mod+Shift+T" = { action = "column-set-display tabbed", repeat = false }
-"Mod+Shift+Y" = { action = "column-set-display normal", repeat = false }
 
 # ── Workspaces ──────────────────────────────────────────
 "Mod+1" = "workspace-switch --index 1"
@@ -126,7 +119,6 @@
 # Panels/Launchers: Mod+P -> submap[panels]
 "Mod+P" = { action = "submap panels", repeat = false }
 "submap[panels],Escape" = "submap reset"
-"submap[panels],Space" = { action = "spawn noctalia msg panel-toggle launcher", submap = "reset", repeat = false }
 "submap[panels],C" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset", repeat = false }
 "submap[panels],N" = { action = "spawn noctalia msg panel-toggle control-center notifications", submap = "reset", repeat = false }
 "submap[panels],M" = { action = "spawn noctalia msg panel-toggle control-center media", submap = "reset", repeat = false }
@@ -177,13 +169,15 @@
 "Ctrl+Mod+WheelUp" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
 "Ctrl+Mod+WheelDown" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
 
-# ── Snap (keyboard-driven) ──────────────────────────────
-"Mod+Shift+Left" = { action = "window-set-region left", repeat = false }
-"Mod+Shift+Right" = { action = "window-set-region right", repeat = false }
-"Mod+Shift+Up" = { action = "window-set-region top", repeat = false }
-"Mod+Shift+Down" = { action = "window-set-region bottom", repeat = false }
-"Mod+Shift+Home" = { action = "window-set-region top_left", repeat = false }
-"Mod+Shift+End" = { action = "window-set-region bottom_left", repeat = false }
-"Mod+Shift+Prior" = { action = "window-set-region top_right", repeat = false }
-"Mod+Shift+Next" = { action = "window-set-region bottom_right", repeat = false }
-"Mod+Backspace" = { action = "window-clear-region", repeat = false }
+# ── Snap (Mod+S -> submap[snap]) ────────────────────────
+"Mod+S" = { action = "submap snap", repeat = false }
+"submap[snap],Escape" = "submap reset"
+"submap[snap],Left" = { action = "window-set-region left", submap = "reset", repeat = false }
+"submap[snap],Right" = { action = "window-set-region right", submap = "reset", repeat = false }
+"submap[snap],Up" = { action = "window-set-region top", submap = "reset", repeat = false }
+"submap[snap],Down" = { action = "window-set-region bottom", submap = "reset", repeat = false }
+"submap[snap],Home" = { action = "window-set-region top_left", submap = "reset", repeat = false }
+"submap[snap],End" = { action = "window-set-region bottom_left", submap = "reset", repeat = false }
+"submap[snap],Prior" = { action = "window-set-region top_right", submap = "reset", repeat = false }
+"submap[snap],Next" = { action = "window-set-region bottom_right", submap = "reset", repeat = false }
+"submap[snap],Backspace" = { action = "window-clear-region", submap = "reset", repeat = false }
