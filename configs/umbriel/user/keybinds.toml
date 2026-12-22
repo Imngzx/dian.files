@@ -27,17 +27,17 @@
 "Mod+Shift+D" = { action = "window-cycle-secondary-extent-back", repeat = false }
 "Mod+C" = { action = "spawn umbriel msg column-center; umbriel msg window-center", repeat = false }
 
-# Window focus (vim-style + last)
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
+# Window/output focus (vim-style)
+"Mod+H" = "window-focus-or-output-left"
+"Mod+J" = "window-focus-or-output-down"
+"Mod+K" = "window-focus-or-output-up"
+"Mod+L" = "window-focus-or-output-right"
 
-# Window move (vim-style)
-"Ctrl+Mod+H" = "window-move-left"
-"Ctrl+Mod+J" = "window-move-down"
-"Ctrl+Mod+K" = "window-move-up"
-"Ctrl+Mod+L" = "window-move-right"
+# Window/output move (vim-style)
+"Ctrl+Mod+H" = "window-move-or-output-left"
+"Ctrl+Mod+J" = "window-move-or-output-down"
+"Ctrl+Mod+K" = "window-move-or-output-up"
+"Ctrl+Mod+L" = "window-move-or-output-right"
 
 # Swap windows (Alt+vim)
 "Alt+Mod+H" = { action = "window-swap-left", repeat = false }
@@ -103,17 +103,6 @@
 # Workspace reorder
 "Mod+Shift+I" = "workspace-move-up"
 "Mod+Shift+U" = "workspace-move-down"
-
-# ── Output ──────────────────────────────────────────────
-"Shift+Mod+H" = "output-focus-left"
-"Shift+Mod+L" = "output-focus-right"
-"Shift+Mod+K" = "output-focus-up"
-"Shift+Mod+J" = "output-focus-down"
-
-"Ctrl+Shift+Mod+H" = "column-move-to-output-left"
-"Ctrl+Shift+Mod+L" = "column-move-to-output-right"
-"Ctrl+Shift+Mod+K" = "column-move-to-output-up"
-"Ctrl+Shift+Mod+J" = "column-move-to-output-down"
 
 # ── Submaps ─────────────────────────────────────────────
 # Panels/Launchers: Mod+P -> submap[panels]
