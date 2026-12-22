@@ -18,5 +18,6 @@ blur_ignore_alpha = 0.5
 opacity = 0.9
 
 [[window_rule]]
-match.app_id = '^dev\.noctalia\.luciole$'
+match.app_id = '^dev\.noctalia\.luciole(-chooser)?$'
 blur = true
+blur_optimized = false
