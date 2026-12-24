@@ -4,3 +4,4 @@ match.app_id = "^sonora$"
 default_workspace = "songs"
 default_floating = true
 default_floating_size = { width = 0.55, height = 0.85 }
+

@@ -1,3 +1,7 @@
+[animation]
+duration_ms = 350
+curve = "appleSpring"
+
 [animation.beziers]
 appleEase = [0.0, 0.0, 0.2, 1.0]
 
@@ -5,10 +9,6 @@ appleEase = [0.0, 0.0, 0.2, 1.0]
 appleSpring = { damping = 1.0, stiffness = 320 }
 appleSpringSnappy = { damping = 0.85, stiffness = 247 }
 appleSpringFast = { damping = 1.0, stiffness = 630 }
-
-[animation]
-duration_ms = 350
-curve = "appleSpring"
 
 [animation.windows_in]
 enabled = true

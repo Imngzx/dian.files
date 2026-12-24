@@ -9,10 +9,10 @@ drag_opacity = 1.0
 enabled = true
 client_requests = false
 optimized = true
-radius = 2       # 0-100
-noise = 0.02     # 0.0-1.0
-brightness = 1.0 # 0.0-2.0
-contrast = 0.95  # 0.0-2.0
+radius = 2              # 0-100
+noise = 0.02            # 0.0-1.0
+brightness = 1.0        # 0.0-2.0
+contrast = 0.95         # 0.0-2.0
 saturation = 1.8
 
 [appearance.shadow]
