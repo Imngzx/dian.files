@@ -16,10 +16,8 @@ if status is-interactive # Commands to run in interactive sessions can go here
     function starship_transient_prompt_func
         starship module character
     end
-    if test "$TERM" != linux
-        starship init fish | source
-        # enable_transience
-    end
+    starship init fish | source
+    # enable_transience
     # GNOME Keyring SSH agent
     if test -z "$SSH_AUTH_SOCK"; and test -S "$XDG_RUNTIME_DIR/keyring/ssh"
         set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/keyring/ssh"
