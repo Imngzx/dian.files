@@ -150,6 +150,7 @@ show_dots = true
 battery_charging = "~/.config/umbriel/toggle/battery-mode.sh ac"
 battery_discharging = "~/.config/umbriel/toggle/battery-mode.sh battery"
 battery_plugged = "~/.config/umbriel/toggle/battery-mode.sh ac"
+colors_changed = "~/.local/state/noctalia/scripts/sync-kbd-rgb.sh"
 
 [hot_corners]
 enabled = true
