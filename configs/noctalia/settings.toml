@@ -244,9 +244,9 @@ widget_order = [
     box_height = 70.0
     box_width = 400.0
     cx = 960.0
-    cy = 857.0
+    cy = 952.2222900390625
     output = "eDP-1"
-    placement_height = 1080.0
+    placement_height = 1200.0
     placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
@@ -302,9 +302,9 @@ widget_order = [
     box_height = 0.0
     box_width = 0.0
     cx = 960.0
-    cy = 540.0
+    cy = 600.0
     output = "eDP-1"
-    placement_height = 1080.0
+    placement_height = 1200.0
     placement_width = 1920.0
     rotation = 0.0
     type = "clock"
@@ -412,6 +412,7 @@ source = "wallpaper"
 
 [wallpaper]
 directory = "/home/alice/Pictures"
+favorite = []
 transition = [ "disc" ]
 transition_on_startup = true
 
@@ -426,15 +427,6 @@ transition_on_startup = true
 
     [wallpaper.monitors.eDP-1]
     path = "/home/alice/Pictures/marianqueen.jpg"
-
-    [[wallpaper.favorite]]
-    path = "/home/alice/Pictures/image_2026-02-15_01-00-56.png"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/alice/Pictures/124691157_p0.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
 
 [widget.active_window]
 color = "secondary"
