@@ -84,3 +84,7 @@ if status is-login
         fish_add_path "$ZVM_INSTALL"
     end
 end
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/alice/.local/bin" $PATH
