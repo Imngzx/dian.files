@@ -95,13 +95,7 @@ if [[ "$mode" == "ac" ]]; then
       rm -f "$claimed"
     fi
   fi
-  content='[animation]
-enabled = true
-
-[appearance.blur]
-passes = 4
-
-[appearance.shadow]
+  content='[appearance.shadow]
 enabled = true
 
 [[window_rule]]
@@ -129,13 +123,7 @@ else
   fi
   target_screen="40"
   target_kbd="0"
-  content='[animation]
-enabled = false
-
-[appearance.blur]
-passes = 1
-
-[appearance.shadow]
+  content='[appearance.shadow]
 enabled = false
 
 [[window_rule]]
