@@ -22,9 +22,12 @@ shortcut_keys = "1234567890"
 
 [[workspace]]
 name = "game"
+home_output = "Acer Technologies KA242Y 0x123015DF"
 
 [[workspace]]
 name = "songs"
+home_output = "Acer Technologies KA242Y 0x123015DF"
 
 [[workspace]]
 name = "chat"
+home_output = "Acer Technologies KA242Y 0x123015DF"

@@ -1,4 +1,7 @@
-[output.HDMI-A-1]
+[general]
+xwayland_primary_output = "Acer Technologies KA242Y 0x123015DF"
+
+[output."Acer Technologies KA242Y 0x123015DF"]
 mode = "1920x1080@74.973"
 position = [0, 0]
 scale = 1
@@ -12,7 +15,7 @@ bit_depth = 10
 #enabled
 #vrr
 
-[output.eDP-1]
+[output."BOE NE160WU1-MY2 Unknown"]
 mode = "1920x1200@144"
 position = [1920, 0]
 scale = 1
