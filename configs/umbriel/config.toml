@@ -32,8 +32,3 @@ files = [
 # (xdg-desktop-portal-umbriel-git + luciole-git); reference mimeapps.list in dian.files/configs/mimeapps/ (not symlinked)
 
 
-[output.eDP-1]
-mode = "1920x1200@144"
-
-[output.HDMI-A-1]
-position = [0, 0]
