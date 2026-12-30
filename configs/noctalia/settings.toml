@@ -416,7 +416,6 @@ umbriel_overview_close_on_launch_enabled = true
     transparency_mode = "soft"
 
     [shell.screen_corners]
-    enabled = true
     size = 33
 
     [shell.screenshot]
