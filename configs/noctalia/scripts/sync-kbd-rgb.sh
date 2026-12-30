@@ -23,4 +23,56 @@ THEME_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/umbriel/noctalia.toml"
 color="$(awk -F'#' '/^accent_primary/{print substr($2,1,6); exit}' "$THEME_FILE")"
 [[ "$color" =~ ^[0-9A-Fa-f]{6}$ ]] || exit 0
 
-asusctl aura effect breathe --colour "$color" --colour2 000000 --speed low >/dev/null 2>&1 || true
+# Material You dark-mode `accent_primary` is a pale pastel (high lightness, low saturation),
+# which looks washed-out white on RGB keyboard LEDs. Preserve its exact hue while boosting
+# saturation and value so the LEDs glow vividly in the wallpaper's accent color.
+vivid_color="$(awk -v hex="$color" '
+  function hex2dec(s,   i, c, v, digits) {
+    digits = "0123456789abcdef"
+    s = tolower(s)
+    v = 0
+    for (i = 1; i <= length(s); i++) {
+      c = index(digits, substr(s, i, 1)) - 1
+      v = v * 16 + c
+    }
+    return v
+  }
+  BEGIN {
+    r = hex2dec(substr(hex, 1, 2)) / 255
+    g = hex2dec(substr(hex, 3, 2)) / 255
+    b = hex2dec(substr(hex, 5, 2)) / 255
+
+    max = (r > g ? (r > b ? r : b) : (g > b ? g : b))
+    min = (r < g ? (r < b ? r : b) : (g < b ? g : b))
+    d = max - min
+
+    if (max == 0 || d / max < 0.05) {
+      printf "%s\n", hex
+      exit
+    }
+
+    if (max == r)      h = (g - b) / d + (g < b ? 6 : 0)
+    else if (max == g) h = (b - r) / d + 2
+    else               h = (r - g) / d + 4
+
+    s = 0.92
+    v = 1.0
+    c = v * s
+    hm = h - 2 * int(h / 2)
+    diff = hm - 1
+    if (diff < 0) diff = -diff
+    x = c * (1 - diff)
+    m = v - c
+
+    if      (h < 1) { r1 = c; g1 = x; b1 = 0 }
+    else if (h < 2) { r1 = x; g1 = c; b1 = 0 }
+    else if (h < 3) { r1 = 0; g1 = c; b1 = x }
+    else if (h < 4) { r1 = 0; g1 = x; b1 = c }
+    else if (h < 5) { r1 = x; g1 = 0; b1 = c }
+    else            { r1 = c; g1 = 0; b1 = x }
+
+    printf "%02x%02x%02x\n", int((r1 + m) * 255 + 0.5), int((g1 + m) * 255 + 0.5), int((b1 + m) * 255 + 0.5)
+  }
+')"
+
+asusctl aura effect breathe --colour "$vivid_color" --colour2 000000 --speed low >/dev/null 2>&1 || true
