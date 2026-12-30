@@ -51,6 +51,7 @@
 
 # ── Apps (repeat=false for launchers) ───────────────────
 # Mod+Return is set dynamically by toggle/battery-mode.sh (ghostty on AC, foot on battery)
+"Mod+Return"  = { action ="spawn ghostty" , repeat =false }
 "Mod+W" = { action = "spawn helium-browser", repeat = false }
 "Mod+T" = { action = "spawn Telegram", repeat = false }
 # "Mod+E" = { action = "spawn dolphin", repeat = false }
