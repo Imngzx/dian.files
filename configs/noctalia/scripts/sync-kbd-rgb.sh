@@ -23,4 +23,4 @@ THEME_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/umbriel/noctalia.toml"
 color="$(awk -F'#' '/^accent_primary/{print substr($2,1,6); exit}' "$THEME_FILE")"
 [[ "$color" =~ ^[0-9A-Fa-f]{6}$ ]] || exit 0
 
-asusctl aura effect breathe -c "$color" -C 000000 -s low >/dev/null 2>&1 || true
+asusctl aura effect breathe --colour "$color" --colour2 000000 --speed low >/dev/null 2>&1 || true
