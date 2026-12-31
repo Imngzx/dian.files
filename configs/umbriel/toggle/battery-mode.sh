@@ -25,6 +25,21 @@ read_sysfs_percent() {
   return 1
 }
 
+read_sysfs_min_nonzero_percent() {
+  local dir max pct
+  for dir in "$@"; do
+    [[ -r "$dir/max_brightness" ]] || continue
+    read -r max < "$dir/max_brightness" || continue
+    if [[ "$max" =~ ^[0-9]+$ && "$max" -gt 0 ]]; then
+      pct=$(( (100 + max - 1) / max ))
+      (( pct > 100 )) && pct=100
+      echo "$pct"
+      return 0
+    fi
+  done
+  return 1
+}
+
 detect_mode() {
   local ps type online status found_mains=0
 
@@ -112,17 +127,23 @@ blur_optimized = false
 '
 else
   profile="power-saver"
+  cur_screen="$(read_sysfs_percent /sys/class/backlight/* || true)"
+  cur_kbd="$(read_sysfs_percent /sys/class/leds/*kbd_backlight* || true)"
+  min_kbd="$(read_sysfs_min_nonzero_percent /sys/class/leds/*kbd_backlight* || true)"
   mkdir -p "$STATE_DIR"
   if [[ ! -f "$STATE_FILE" ]]; then
-    saved_screen="$(read_sysfs_percent /sys/class/backlight/* || true)"
-    saved_kbd="$(read_sysfs_percent /sys/class/leds/*kbd_backlight* || true)"
     (
       set -C
-      printf 'screen=%s\nkbd=%s\n' "$saved_screen" "$saved_kbd" > "$STATE_FILE"
+      printf 'screen=%s\nkbd=%s\n' "$cur_screen" "$cur_kbd" > "$STATE_FILE"
     ) 2>/dev/null || true
   fi
-  target_screen="40"
-  target_kbd="0"
+  if [[ -z "$cur_screen" ]] || (( cur_screen > 40 )); then
+    target_screen="40"
+  fi
+  min_kbd="${min_kbd:-1}"
+  if [[ -z "$cur_kbd" ]] || (( cur_kbd > min_kbd )); then
+    target_kbd="$min_kbd"
+  fi
   content='[appearance.shadow]
 enabled = false
 
@@ -171,5 +192,5 @@ if [[ -n "$target_screen" || -n "$target_kbd" ]] && command -v noctalia >/dev/nu
       fi
       sleep 1
     done
-  ) &
+  ) </dev/null >/dev/null 2>&1 &
 fi
