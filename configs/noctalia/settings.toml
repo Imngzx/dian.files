@@ -461,7 +461,7 @@ transition_on_startup = true
     path = "/home/alice/Pictures/__aemeath_wuthering_waves_drawn_by_ame_jang__fa760d6b2e915337d8adcdd6923ab9fb.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/alice/Pictures/marianqueen.jpg"
+    path = "/home/alice/Pictures/__aemeath_wuthering_waves_drawn_by_ame_jang__fa760d6b2e915337d8adcdd6923ab9fb.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/alice/Pictures/marianqueen.jpg"
