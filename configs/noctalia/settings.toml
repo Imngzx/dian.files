@@ -455,16 +455,19 @@ transition = [ "disc" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/alice/Pictures/marianqueen.jpg"
+    path = "/home/alice/Pictures/__aemeath_wuthering_waves_drawn_by_ame_jang__fa760d6b2e915337d8adcdd6923ab9fb.jpg"
 
     [wallpaper.last]
-    path = "/home/alice/Pictures/marianqueen.jpg"
+    path = "/home/alice/Pictures/__aemeath_wuthering_waves_drawn_by_ame_jang__fa760d6b2e915337d8adcdd6923ab9fb.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/alice/Pictures/marianqueen.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/alice/Pictures/marianqueen.jpg"
+
+    [wallpaper.monitors.eDP-2]
+    path = "/home/alice/Pictures/__aemeath_wuthering_waves_drawn_by_ame_jang__fa760d6b2e915337d8adcdd6923ab9fb.jpg"
 
 [widget.active_window]
 color = "secondary"
