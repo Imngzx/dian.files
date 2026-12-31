@@ -439,6 +439,10 @@ source = "wallpaper"
     builtin_ids = [ "btop", "cava", "foot", "ghostty", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
     community_ids = [ "sonora", "cressida", "telegram", "zed", "obs", "herdr", "herdr-app", "starship", "tmux", "yazi" ]
 
+        [theme.templates.user.kbd_rgb]
+        input_path = "$XDG_STATE_HOME/noctalia/templates/kbd-rgb.hex"
+        output_path = "$XDG_CACHE_HOME/noctalia/kbd-rgb.hex"
+
 [wallpaper]
 directory = "/home/alice/Pictures"
 favorite = []
