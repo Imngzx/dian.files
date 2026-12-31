@@ -16,23 +16,21 @@ supported="$(asusctl info --show-supported 2>/dev/null || true)"
 grep -qi 'Supported Aura Modes' <<<"$supported" || exit 0
 grep -qi 'Breathe' <<<"$supported" || exit 0
 
-# 3. Prefer Noctalia's raw wallpaper seed (`source_color` from user template `kbd_rgb`)
-#    which matches the actual wallpaper far more closely than pastelized M3 `primary`.
-#    Fall back to Umbriel's `accent_primary` if the template output doesn't exist yet.
-SOURCE_COLOR_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/noctalia/kbd-rgb.hex"
+# 3. Read Noctalia's `tertiary` color from the `kbd_rgb` user template,
+#    falling back to Umbriel's `warning` (which maps to Noctalia `tertiary`).
+TERTIARY_COLOR_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/noctalia/kbd-rgb.hex"
 THEME_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/umbriel/noctalia.toml"
 color=""
-if [[ -r "$SOURCE_COLOR_FILE" ]]; then
-  color="$(tr -d '#[:space:]' <"$SOURCE_COLOR_FILE" | cut -c1-6)"
+if [[ -r "$TERTIARY_COLOR_FILE" ]]; then
+  color="$(sed -n '1p' "$TERTIARY_COLOR_FILE" | tr -d '#[:space:]' | cut -c1-6)"
 fi
 if [[ ! "$color" =~ ^[0-9A-Fa-f]{6}$ && -r "$THEME_FILE" ]]; then
-  color="$(awk -F'#' '/^accent_primary/{print substr($2,1,6); exit}' "$THEME_FILE")"
+  color="$(awk -F'#' '/^warning/{print substr($2,1,6); exit}' "$THEME_FILE")"
 fi
 [[ "$color" =~ ^[0-9A-Fa-f]{6}$ ]] || exit 0
 
-# Normalize brightness (V = 1.0) so dark seed colors aren't dim on keyboard LEDs,
-# and apply a gentle saturation curve (s^0.7) instead of flattening every color to one
-# fixed saturation, preserving distinct hues and saturation differences across wallpapers.
+# Keep Noctalia's exact `tertiary` hue while lifting saturation (s^0.35) and V = 1.0
+# so pastel tertiary colors show clearly and distinctly on physical keyboard LEDs.
 vivid_color="$(awk -v hex="$color" '
   function hex2dec(s,   i, c, v, digits) {
     digits = "0123456789abcdef"
@@ -63,7 +61,7 @@ vivid_color="$(awk -v hex="$color" '
     else               h = (r - g) / d + 4
 
     s_in = d / max
-    s = exp(0.7 * log(s_in))
+    s = exp(0.35 * log(s_in))
     if (s > 1.0) s = 1.0
     v = 1.0
     c = v * s
