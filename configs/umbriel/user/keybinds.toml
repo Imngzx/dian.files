@@ -56,7 +56,7 @@
 "Mod+T" = { action = "spawn Telegram", repeat = false }
 # "Mod+E" = { action = "spawn dolphin", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
-"Mod+Period" = { action = "spawn systemsettings", repeat = false }
+# "Mod+Period" = { action = "spawn systemsettings", repeat = false }
 
 # ── Tabs ────────────────────────────────────────────────
 "Mod+Shift+A" = { action = "column-toggle-tabbed", repeat = false }
