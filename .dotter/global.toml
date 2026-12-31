@@ -15,7 +15,7 @@ depends = ["foot", "ghostty", "kitty", "rex", "tmux"]
 depends = ["agy", "agy-hooks", "fastfetch", "fish", "git", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
 
 [desktop]
-depends = ["dolphin", "fcitx5", "fcitx5-themes", "herdr", "herdr-app", "kdeglobals", "luciole", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
+depends = ["fcitx5", "fcitx5-themes", "kdeglobals", "luciole", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
 
 [qt]
 depends = ["qt5ct", "qt6ct"]
@@ -95,7 +95,6 @@ depends = ["qt5ct", "qt6ct"]
 
 [sonora.files]
 "configs/sonora/settings.json" = "~/.config/sonora/settings.json"
-"configs/sonora/themes/noctalia.json" = { target = "~/.config/sonora/themes/noctalia.json", type = "template" }
 
 [starship.files]
 "configs/starship/starship.toml" = "~/.config/starship.toml"

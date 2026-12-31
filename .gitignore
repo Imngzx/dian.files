@@ -11,3 +11,6 @@
 __pycache__/
 .DS_Store
 /.cache/nvim
+
+# Noctalia-generated runtime themes
+configs/sonora/themes/
