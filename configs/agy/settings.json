@@ -21,6 +21,8 @@
     "/home/alice/dotfiles",
     "/home/alice/dian.files",
     "/run/media/alice/F90366CF5F8F3F18/qiu/management",
-    "/run/media/alice/F90366CF5F8F3F18/notes/coding/md/my-note-for-linux"
+    "/run/media/alice/F90366CF5F8F3F18/notes/coding/md/my-note-for-linux",
+    "/home/alice/nixos-config",
+    "/home/alice/dian.files/.git"
   ]
 }
