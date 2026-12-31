@@ -437,11 +437,16 @@ source = "wallpaper"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "foot", "ghostty", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
-    community_ids = [ "sonora", "cressida", "telegram", "zed", "obs", "herdr", "herdr-app", "starship", "tmux", "yazi" ]
+    community_ids = [ "sonora", "cressida", "telegram", "zed", "obs", "herdr", "herdr-app", "starship", "yazi" ]
 
         [theme.templates.user.kbd_rgb]
         input_path = "$XDG_STATE_HOME/noctalia/templates/kbd-rgb.hex"
         output_path = "$XDG_CACHE_HOME/noctalia/kbd-rgb.hex"
+
+        [theme.templates.user.tmux]
+        input_path = "$XDG_STATE_HOME/noctalia/templates/tmux.conf"
+        output_path = "$XDG_CONFIG_HOME/tmux/themes/noctalia.conf"
+        post_hook = "bash \"${XDG_STATE_HOME:-$HOME/.local/state}/noctalia/scripts/reload-tmux.sh\""
 
 [wallpaper]
 directory = "/home/alice/Pictures"
