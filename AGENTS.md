@@ -47,7 +47,7 @@ dotter undeploy --dry-run  # preview removing managed symlinks
 ## 4. Special cases
 
 - **Neovim (`nvim`):** Managed in its own repository. Do not add it here.
-- **Noctalia-generated files:** Keep auto-generated theme/color files (e.g. `~/.config/luciole/colors.toml`) untracked so Noctalia can rewrite them without dirtying Git.
+- **Noctalia-generated files:** Keep auto-generated theme/color files (e.g. `~/.config/luciole/colors.toml`, `configs/sonora/themes/`) untracked so Noctalia can rewrite them without dirtying Git.
 - **Reference-only configs:** `configs/mimeapps/mimeapps.list` is tracked for reference only; do not symlink it via Dotter.
 - **Fish (`fish`):** Keep secrets (API keys, tokens) out of `configs/fish/config.fish`; store them in an untracked file such as `~/.config/fish/conf.d/secrets.fish` (`chmod 600`).
 - **Windows (`noctty`):** Configured under `[windows]` / `[noctty]` in `.dotter/global.toml` (shares `shaders/` and `themes/` with `configs/ghostty`), with a WSL copy helper in `scripts/deploy-noctty-wsl.sh`.

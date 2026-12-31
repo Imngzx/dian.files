@@ -24,7 +24,7 @@ Packages and preset groups are defined in [`.dotter/global.toml`](.dotter/global
 | :--- | :--- |
 | **`terminals`** | `foot`, `ghostty`, `kitty`, `rex`, `tmux` |
 | **`cli`** | `agy`, `agy-hooks`, `fastfetch`, `fish`, `git`, `lazygit`, `mpv`, `omp-hooks`, `starship`, `yazi` |
-| **`desktop`** | `dolphin`, `fcitx5`, `fcitx5-themes`, `herdr`, `herdr-app`, `kdeglobals`, `luciole`, `mangohud`, `noctalia`, `opentabletdriver`, `sonora`, `umbriel` |
+| **`desktop`** | `fcitx5`, `fcitx5-themes`, `kdeglobals`, `luciole`, `mangohud`, `noctalia`, `opentabletdriver`, `sonora`, `umbriel` *(opt-in standalone: `dolphin`, `herdr`, `herdr-app`)* |
 | **`qt`** | `qt5ct`, `qt6ct` |
 | **`agent-hooks`** | `agy-hooks`, `omp-hooks`, `claude-hooks`, `codex-hooks` *(the latter two are opt-in)* |
 | **`windows`** | `ahk`, `noctty`, `rex-windows` |
