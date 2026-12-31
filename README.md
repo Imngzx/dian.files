@@ -5,11 +5,12 @@
 Declarative symlink-based dotfiles.
 
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org/)
+[![NixOS](https://img.shields.io/badge/NixOS-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org/)
 ![Windows / WSL](https://img.shields.io/badge/Windows_%2F_WSL-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 [![Dotter](https://img.shields.io/badge/Managed_with-Dotter-CE422B?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/SuperCuber/dotter)
 [![Neovim](https://img.shields.io/badge/Neovim-stellar--vim-57A143?style=for-the-badge&logo=neovim&logoColor=white)](https://github.com/Imngzx/stellar-vim)
 
-![Desktop preview](img/README/preview.webp)
+![Desktop preview](img/README/aemeath.webp)
 
 </div>
 
