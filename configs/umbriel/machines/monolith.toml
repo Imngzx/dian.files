@@ -20,4 +20,5 @@ mode = "1920x1200@144"
 position = [1920, 0]
 scale = 1
 bit_depth = 10
+hdr = "auto"
 workspaces = "dynamic"
