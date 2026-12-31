@@ -57,7 +57,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
     alias h herdr
     alias t tmux
     alias wm 'npx worldmonitor'
-    alias nvd neovide
+    alias vd neovide
 
     #path
     fish_add_path "$HOME/.local/bin/"
