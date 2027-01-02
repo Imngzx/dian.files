@@ -15,7 +15,7 @@ depends = ["foot", "ghostty", "kitty", "rex", "tmux"]
 depends = ["agy", "agy-hooks", "fastfetch", "fish", "git", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
 
 [desktop]
-depends = ["fcitx5", "fcitx5-themes", "kdeglobals", "luciole", "mangohud", "opentabletdriver", "pollen", "sonora", "umbriel"]
+depends = ["cursor", "fcitx5", "fcitx5-themes", "kdeglobals", "luciole", "mangohud", "opentabletdriver", "pollen", "sonora", "umbriel"]
 
 [qt]
 depends = ["qt5ct", "qt6ct"]
@@ -26,6 +26,11 @@ depends = ["qt5ct", "qt6ct"]
 "configs/agy/settings.json" = "~/.gemini/antigravity-cli/settings.json"
 "configs/agy/statusline.sh" = "~/.gemini/antigravity-cli/statusline.sh"
 "configs/agy/skills/commit/SKILL.md" = "~/.gemini/config/skills/commit/SKILL.md"
+
+[cursor.files]
+"configs/cursor/index.theme" = "~/.icons/default/index.theme"
+"configs/gtk/gtk-3.0/settings.ini" = "~/.config/gtk-3.0/settings.ini"
+"configs/gtk/gtk-4.0/settings.ini" = "~/.config/gtk-4.0/settings.ini"
 
 [dolphin.files]
 "configs/dolphin/dolphinrc" = "~/.config/dolphinrc"
@@ -61,6 +66,7 @@ depends = ["qt5ct", "qt6ct"]
 
 [kdeglobals.files]
 "configs/kdeglobals/kdeglobals" = "~/.config/kdeglobals"
+"configs/kdeglobals/kcminputrc" = "~/.config/kcminputrc"
 
 [kitty.files]
 "configs/kitty" = "~/.config/kitty"
