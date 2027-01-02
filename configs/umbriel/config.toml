@@ -25,7 +25,7 @@ files = [
 [include.optional]
 files = [
   "toggle/battery_toggle.toml",
-  "noctalia.toml",
+  "pollen-theme.toml",
 ]
 
 # Browser Save/FileChooser portal uses Luciole via /usr/share/xdg-desktop-portal/umbriel-portals.conf

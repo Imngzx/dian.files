@@ -7,7 +7,7 @@ drag_opacity = 1.0
 
 [appearance.blur]
 enabled = true
-client_requests = false
+client_requests = true
 optimized = true
 passes = 4
 radius = 2              # 0-100

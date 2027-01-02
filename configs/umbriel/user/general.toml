@@ -2,7 +2,6 @@
 autostart = [
   "sh -c 'sleep 2 && fcitx5 -D'",
   "systemctl --user start opentabletdriver",
-  "noctalia",
   "gnome-keyring-daemon --start --components=secrets,ssh",
   "sh -c '~/.config/umbriel/toggle/battery-mode.sh auto'",
 ]

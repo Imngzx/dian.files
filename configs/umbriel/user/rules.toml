@@ -20,5 +20,5 @@ files = [
   "window_rules/game.toml",
 
   # layer rules
-  "layer_rules/noctalia.toml",
+  "layer_rules/pollen.toml",
 ]

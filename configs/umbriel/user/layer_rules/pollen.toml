@@ -1,0 +1,16 @@
+# Pollen Desktop shell
+[[layer_rule]]
+match.namespace = [
+  '^pollen-bar-[^"]+$',
+  '^pollen-notification$',
+  '^pollen-panel$',
+  '^pollen-attached-panel$',
+  '^pollen-osd$',
+  '^pollen-polkit$',
+  '^pollen-screen-frame$',
+  '^pollen-desktop-widget-[^"]*$',
+]
+blur = true
+blur_optimized = false
+blur_ignore_alpha = 0.01
+blur_popups = true

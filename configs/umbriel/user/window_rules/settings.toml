@@ -1,6 +1,6 @@
-# noctalia settings & kde settings
+# pollen settings & kde settings
 [[window_rule]]
-match.app_id = '^dev\.noctalia\.Noctalia$'
+match.app_id = '^dev\.noctalia\.Pollen\.(Settings|Welcome)$'
 blur = true
 blur_optimized = false
 default_floating = true

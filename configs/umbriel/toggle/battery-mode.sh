@@ -122,6 +122,19 @@ match.app_id = [
 ]
 blur_optimized = false
 
+[[layer_rule]]
+match.namespace = [
+  "^pollen-bar-[^\"]+$",
+  "^pollen-notification$",
+  "^pollen-panel$",
+  "^pollen-attached-panel$",
+  "^pollen-osd$",
+  "^pollen-polkit$",
+  "^pollen-screen-frame$",
+  "^pollen-desktop-widget-[^\"]*$",
+]
+blur_optimized = false
+
 [keybinds]
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
 '
@@ -156,6 +169,19 @@ match.app_id = [
 ]
 blur_optimized = true
 
+[[layer_rule]]
+match.namespace = [
+  "^pollen-bar-[^\"]+$",
+  "^pollen-notification$",
+  "^pollen-panel$",
+  "^pollen-attached-panel$",
+  "^pollen-osd$",
+  "^pollen-polkit$",
+  "^pollen-screen-frame$",
+  "^pollen-desktop-widget-[^\"]*$",
+]
+blur_optimized = true
+
 [keybinds]
 "Mod+Return" = { action = "spawn foot", repeat = false }
 '
@@ -178,15 +204,15 @@ if [[ ! -f "$TARGET" || -L "$TARGET" ]] || ! cmp -s "$tmp" "$TARGET"; then
   fi
 fi
 
-if [[ -n "$target_screen" || -n "$target_kbd" ]] && command -v noctalia >/dev/null 2>&1; then
+if [[ -n "$target_screen" || -n "$target_kbd" ]] && command -v pollen-msg >/dev/null 2>&1; then
   (
     for _ in 1 2 3 4 5; do
-      if noctalia msg status >/dev/null 2>&1; then
+      if pollen-msg status >/dev/null 2>&1; then
         if [[ -n "$target_screen" ]]; then
-          noctalia msg brightness-set "$target_screen" >/dev/null 2>&1 || true
+          pollen-msg brightness-set "$target_screen" >/dev/null 2>&1 || true
         fi
         if [[ -n "$target_kbd" ]]; then
-          noctalia msg keyboard-backlight-set "$target_kbd" >/dev/null 2>&1 || true
+          pollen-msg keyboard-backlight-set "$target_kbd" >/dev/null 2>&1 || true
         fi
         exit 0
       fi

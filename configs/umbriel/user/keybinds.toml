@@ -4,7 +4,7 @@
 "Mod+Shift+C" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+Shift+Return" = { action = "workspace-set-layout toggle", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-"Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+X" = { action = "spawn pollen-msg panel-toggle session", repeat = false }
 
 # ── Scratchpad (implicit default) ───────────────────────
 "Mod+Space" = { action = "scratchpad-toggle", repeat = false }
@@ -109,13 +109,13 @@
 # Panels/Launchers: Mod+P -> submap[panels]
 "Mod+P" = { action = "submap panels", repeat = false }
 "submap[panels],Escape" = "submap reset"
-"submap[panels],C" = { action = "spawn noctalia msg panel-toggle control-center", submap = "reset", repeat = false }
-"submap[panels],N" = { action = "spawn noctalia msg panel-toggle control-center notifications", submap = "reset", repeat = false }
-"submap[panels],M" = { action = "spawn noctalia msg panel-toggle control-center media", submap = "reset", repeat = false }
-"submap[panels],V" = { action = "spawn noctalia msg panel-toggle clipboard", submap = "reset", repeat = false }
-"submap[panels],U" = { action = "spawn noctalia msg panel-toggle noctalia/umbriel-companion:panel", submap = "reset", repeat = false }
-"submap[panels],Z" = { action = "spawn noctalia msg panel-toggle launcher /emo", submap = "reset", repeat = false }
-"submap[panels],Shift+Z" = { action = "spawn noctalia msg panel-toggle launcher /kao", submap = "reset", repeat = false }
+"submap[panels],C" = { action = "spawn pollen-msg panel-toggle control-center", submap = "reset", repeat = false }
+"submap[panels],N" = { action = "spawn pollen-msg panel-toggle control-center notifications", submap = "reset", repeat = false }
+"submap[panels],M" = { action = "spawn pollen-msg panel-toggle control-center media", submap = "reset", repeat = false }
+"submap[panels],V" = { action = "spawn pollen-msg panel-toggle clipboard", submap = "reset", repeat = false }
+# "submap[panels],U" = { action = "spawn pollen-msg panel-toggle ...", submap = "reset", repeat = false } # was noctalia/umbriel-companion:panel
+"submap[panels],Z" = { action = "spawn pollen-msg panel-toggle launcher /emo", submap = "reset", repeat = false }
+"submap[panels],Shift+Z" = { action = "spawn pollen-msg panel-toggle launcher /kao", submap = "reset", repeat = false }
 
 # Resize mode: Mod+Alt+R -> submap[resize]
 "Mod+Alt+R" = { action = "submap resize", repeat = false }
@@ -130,26 +130,27 @@
 "submap[resize],I" = "window-modify-secondary-extent 0.05"
 
 # ── Screenshot ──────────────────────────────────────────
-"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-"Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Shift+S" = { action = "spawn pollen-msg screenshot-region", repeat = false }
+"Print" = { action = "spawn pollen-msg screenshot-output", repeat = false }
 
 # ── Window Switcher ─────────────────────────────────────
-"Alt+Tab" = { action = "spawn noctalia msg window-switcher", repeat = false }
-"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
-"Alt+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Alt+Tab" = "window-switcher-hold"
+"Alt+Shift+Tab" = "window-switcher-hold reverse"
+"Mod+Comma" = { action = "spawn pollen-msg settings-toggle", repeat = false }
+"Alt+Space" = { action = "spawn pollen-msg panel-toggle launcher", repeat = false }
 
 # ── Media/Volume (allow_when_locked) ────────────────────
 
-"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 2%", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 2%", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn pollen-msg volume-up 2%", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn pollen-msg volume-down 2%", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn pollen-msg volume-mute-toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn pollen-msg media-toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn pollen-msg media-next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn pollen-msg media-previous", allow_when_locked = true }
 
 # ── Brightness (allow_when_locked) ──────────────────────
-"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn pollen-msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn pollen-msg brightness-down", allow_when_locked = true }
 
 # ── Wheel (with cooldown) ───────────────────────────────
 "Mod+WheelUp" = { action = "window-focus-left", cooldown_ms = 150 }
