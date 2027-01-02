@@ -1,0 +1,282 @@
+# Pollen Desktop configuration (ported from configs/noctalia/settings.toml)
+# GUI overrides from pollen-settings are saved in ~/.local/state/pollen/pollen.toml.
+
+[audio]
+colorize_icons = true
+
+[backdrop]
+enabled = true
+
+[brightness]
+enable_ddcutil = true
+sync_all_monitors = true
+
+[calendar]
+enabled = true
+event_time_format = "%-I:%M"
+
+[calendar.account.personal_google]
+name = "Malaysia"
+type = "google"
+
+[control_center]
+show_session_button = false
+show_tile_labels = false
+home_right = [
+  "profile",
+  "spacer",
+  "tile:wifi",
+  "tile:bluetooth",
+  "tile:notification",
+  "tile:power_profile",
+  "spacer",
+  "volume",
+  "microphone",
+  "brightness",
+  "spacer",
+  "system",
+]
+
+[control_center.calendar]
+show_events_card = false
+
+[hooks]
+battery_charging = ["~/.config/umbriel/toggle/battery-mode.sh ac"]
+battery_discharging = ["~/.config/umbriel/toggle/battery-mode.sh battery"]
+battery_plugged = ["~/.config/umbriel/toggle/battery-mode.sh ac"]
+colors_changed = ["~/.config/pollen/scripts/sync-kbd-rgb.sh"]
+
+[location]
+auto_locate = true
+
+[notification]
+background_opacity = 0.83
+colorize_icons = true
+
+[osd]
+background_opacity = 0.65
+
+[osd.kinds]
+keyboard_layout = false
+
+[shell]
+app_icon_color = "primary"
+corner_radius_scale = 0.95
+lang = "ja"
+password_style = "random"
+show_location = false
+time_format = "%-I:%M"
+umbriel_audio_provider_enabled = true
+
+[shell.animation]
+speed = 0.65
+
+[shell.font]
+family = "PingFang HK"
+
+[shell.material]
+background_opacity = 0.62
+outline_width = 0.5
+
+[shell.launcher]
+categories = false
+colorize_icons = true
+fetch_exchange_rates = false
+show_app_origin_indicator = false
+show_icons = false
+
+[shell.launcher.providers.calculator]
+global = false
+
+[shell.panel]
+clipboard_placement = "attached"
+clipboard_position = "auto"
+control_center_position = "center"
+launcher_placement = "attached"
+open_near_click_clipboard = true
+open_near_click_session = true
+
+[shell.screen_corners]
+size = 33
+
+[shell.screenshot]
+annotate = true
+confirm_region = true
+save_to_file = false
+
+[theme]
+builtin = "Rosé Pine"
+mode = "dark"
+source = "wallpaper"
+
+[theme.templates]
+builtin_ids = ["luciole", "qt"]
+community_ids = ["btop", "cava", "foot", "ghostty", "kitty", "sonora", "telegram", "zed", "obs", "starship", "yazi"]
+
+[theme.templates.user.kbd_rgb]
+input_path = "templates/kbd-rgb.hex"
+output_path = "$XDG_CACHE_HOME/pollen/kbd-rgb.hex"
+
+[theme.templates.user.tmux]
+input_path = "templates/tmux.conf"
+output_path = "$XDG_CONFIG_HOME/tmux/themes/noctalia.conf"
+post_hook = "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/pollen/scripts/reload-tmux.sh\""
+
+[wallpaper]
+directory = "/home/alice/Pictures"
+transition = ["disc"]
+transition_on_startup = true
+
+[wallpaper.default]
+path = "/home/alice/Pictures/__aemeath_wuthering_waves_drawn_by_ame_jang__fa760d6b2e915337d8adcdd6923ab9fb.jpg"
+
+# ── Bars ────────────────────────────────────────────────
+
+[bar]
+order = ["default", "bottom"]
+
+[bar.default]
+concave_edge_corners = false
+margin_edge = 10
+margin_ends = "22%"
+padding = 5
+radius = 18
+radius_bottom_right = 17
+show_on_workspace_switch = false
+start = ["group:g1", "active_window"]
+center = ["group:g4"]
+end = ["group:g3", "group:g2", "session"]
+
+[bar.default.font]
+family = "PingFang HK"
+
+[bar.default.widget_background]
+color = "surface_container"
+border_color = "surface_container_highest"
+border_width = 1.0
+opacity = 0.5
+padding = 9.0
+
+[[bar.default.group]]
+id = "g1"
+members = ["clock", "date"]
+
+[bar.default.group.background]
+padding = 9.0
+
+[[bar.default.group]]
+id = "g2"
+members = ["tray", "battery", "network", "output_volume"]
+
+[bar.default.group.background]
+padding = 9.0
+
+[[bar.default.group]]
+id = "g3"
+members = ["cpu", "temp"]
+widget_spacing = 3
+
+[bar.default.group.background]
+enabled = false
+foreground = "secondary"
+padding = 3.0
+
+[[bar.default.group]]
+id = "g4"
+accordion = true
+accordion_direction = "end"
+members = ["workspaces", "media"]
+
+[bar.default.group.background]
+padding = 6.0
+
+[bar.bottom]
+position = "bottom"
+thickness = 46
+fit_content = true
+concave_edge_corners = false
+margin_edge = 12
+reserve_space = false
+auto_hide = "on"
+start = []
+center = ["dock"]
+end = []
+
+# ── Widgets ─────────────────────────────────────────────
+
+[widget.active_window]
+color = "secondary"
+colorize_icons = true
+display = "text_only"
+max_length = 172
+title_scroll = "on_hover"
+
+[widget.battery]
+display_mode = "graphic"
+scale = 0.8
+
+[widget.clock]
+color = "primary"
+format = "%-I:%M"
+
+[widget.clock.font]
+family = "PingFang UI HK Heavy"
+
+[widget.date]
+type = "clock"
+color = "on_surface"
+format = "%a %d %b"
+
+[widget.date.font]
+family = "PingFang SC"
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_temp"
+visualization = "none"
+
+[widget.temp]
+type = "sysmon"
+stat = "gpu_temp"
+visualization = "none"
+
+[widget.dock]
+colorize_icons = true
+
+[widget.media]
+artist_first = true
+color = "secondary"
+hide_artist = true
+hide_when_no_media = true
+max_length = 147
+title_scroll = "on_hover"
+
+[widget.media.font]
+family = "PingFang SC Medium"
+
+[widget.network]
+show_label = false
+
+[widget.output_volume]
+type = "volume"
+device = "output"
+peek = true
+
+[widget.output_volume.actions]
+scroll_down = "volume-down 2"
+scroll_up = "volume-up 2"
+
+[widget.session]
+background = true
+icon_color = "error"
+
+[widget.tray]
+colorize_icons = true
+drawer = true
+
+[widget.workspaces]
+colorize_icons = true
+empty_color = "outline_variant"
+show_icons = false
+show_labels = false
+style = "focus_hint"

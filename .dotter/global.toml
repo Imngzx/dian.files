@@ -15,7 +15,7 @@ depends = ["foot", "ghostty", "kitty", "rex", "tmux"]
 depends = ["agy", "agy-hooks", "fastfetch", "fish", "git", "lazygit", "mpv", "omp-hooks", "starship", "yazi"]
 
 [desktop]
-depends = ["fcitx5", "fcitx5-themes", "kdeglobals", "luciole", "mangohud", "noctalia", "opentabletdriver", "sonora", "umbriel"]
+depends = ["fcitx5", "fcitx5-themes", "kdeglobals", "luciole", "mangohud", "opentabletdriver", "pollen", "sonora", "umbriel"]
 
 [qt]
 depends = ["qt5ct", "qt6ct"]
@@ -79,6 +79,9 @@ depends = ["qt5ct", "qt6ct"]
 
 [noctalia.files]
 "configs/noctalia" = "~/.local/state/noctalia"
+
+[pollen.files]
+"configs/pollen" = "~/.config/pollen"
 
 [opentabletdriver.files]
 "configs/opentabletdriver/settings.json" = "~/.config/OpenTabletDriver/settings.json"
