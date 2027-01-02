@@ -1,24 +1,4 @@
+# Display outputs (modes, positions, HDR, bit depth, color profiles) are managed
+# by Pollen Settings (~/.local/state/pollen/umbriel.toml).
 [general]
 xwayland_primary_output = "Acer Technologies KA242Y 0x123015DF"
-
-[output."Acer Technologies KA242Y 0x123015DF"]
-mode = "1920x1080@74.973"
-position = [0, 0]
-scale = 1
-workspaces = "dynamic"
-# enable this for fun hahahah 
-# workspace_axis = "horizontal"
-hdr = "auto"
-focus_at_startup = true
-bit_depth = 10
-#transform
-#enabled
-#vrr
-
-[output."BOE NE160WU1-MY2 Unknown"]
-mode = "1920x1200@144"
-position = [1920, 0]
-scale = 1
-bit_depth = 10
-hdr = "auto"
-workspaces = "dynamic"
