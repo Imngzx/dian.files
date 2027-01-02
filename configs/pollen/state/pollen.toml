@@ -18,3 +18,6 @@ path = "/home/alice/Pictures/__aemeath_wuthering_waves_drawn_by_ame_jang__fa760d
 
 [wallpaper.monitors.eDP-2]
 path = "/home/alice/Pictures/__aemeath_wuthering_waves_drawn_by_ame_jang__fa760d6b2e915337d8adcdd6923ab9fb.jpg"
+
+[widget.output_volume]
+show_label = true
