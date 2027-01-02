@@ -81,7 +81,11 @@ depends = ["qt5ct", "qt6ct"]
 "configs/noctalia" = "~/.local/state/noctalia"
 
 [pollen.files]
-"configs/pollen" = "~/.config/pollen"
+"configs/pollen/config.toml" = "~/.config/pollen/config.toml"
+"configs/pollen/scripts" = "~/.config/pollen/scripts"
+"configs/pollen/templates" = "~/.config/pollen/templates"
+"configs/pollen/state/pollen.toml" = "~/.local/state/pollen/pollen.toml"
+"configs/pollen/state/umbriel.toml" = "~/.local/state/pollen/umbriel.toml"
 
 [opentabletdriver.files]
 "configs/opentabletdriver/settings.json" = "~/.config/OpenTabletDriver/settings.json"

@@ -1,0 +1,5 @@
+[output.'Acer Technologies KA242Y 0x123015DF']
+position = [ 0, 60 ]
+
+[output.'BOE NE160WU1-MY2 Unknown']
+color_profile = 'none'
