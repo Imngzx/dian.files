@@ -133,7 +133,7 @@ ForegroundPositive=236,182,227
 ForegroundVisited=183,197,249
 
 [General]
-ColorScheme=noctalia
+ColorScheme=pollen-theme
 ColorSchemeHash=5cf2a54e852a0c63efcf717685a6c4f9d46a2dd0
 LastUsedCustomAccentColor=184,117,220
 Name=noctalia
@@ -187,3 +187,5 @@ activeForeground=174,188,240
 inactiveBackground=19,19,22
 inactiveBlend=198,198,208
 inactiveForeground=198,198,208
+[UiSettings]
+ColorScheme=pollen-theme

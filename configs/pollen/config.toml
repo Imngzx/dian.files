@@ -107,6 +107,7 @@ save_to_file = false
 [theme]
 builtin = "Rosé Pine"
 mode = "dark"
+qt_color_scheme = "pollen-theme"
 source = "wallpaper"
 
 [theme.templates]
