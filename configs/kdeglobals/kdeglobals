@@ -142,14 +142,14 @@ TerminalService=com.mitchellh.ghostty.desktop
 XftAntialias=true
 XftHintStyle=hintslight
 XftSubPixel=none
-fixed=JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-font=PingFang HK,11,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0
+fixed=Maple Mono NF CN,10,-1,5,50,0,0,0,0,0
+font=PingFang HK,10,-1,5,50,0,0,0,0,0
 menuFont=PingFang SC,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,Semibold,0,0
 smallestReadableFont=PingFang HK,9,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0
 toolBarFont=PingFang HK,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium,0,0
 
 [Icons]
-Theme=breeze-dark
+Theme=Adwaita
 
 [KDE]
 contrast=4
