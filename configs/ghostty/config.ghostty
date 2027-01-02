@@ -39,6 +39,7 @@ gtk-single-instance = true
 
 # theme = dankcolors
 
+theme = pollen-theme
 # theme = dimidium
 
 # ==========================================

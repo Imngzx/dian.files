@@ -1,6 +1,6 @@
 [flavor]
-dark = "noctalia"
-light = "noctalia"
+dark = "pollen-theme"
+light = "pollen-theme"
 
 [git]
 modified_sign = " "
